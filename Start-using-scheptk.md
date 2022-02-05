@@ -38,3 +38,16 @@ print('The number of jobs is {}.format(instance.jobs))
 ```
 
 
+The full list of attributes for each type of layout can be found here.
+
+A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria.
+
+```
+from scheptk.scheptk import *
+from scheptk.scheptk util *
+
+instance = SingleMachine('test_single.txt')
+
+solution = [1,0,2]
+print('The maximum tardiness of the solution is {}.format(instance.Tmax(solution)))
+```
