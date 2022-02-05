@@ -30,4 +30,11 @@ In this example, it is defined an instance of a single machine scheduling proble
 
 Some of these data (such as the number of jobs and the processing times) are mandatory while others (such as the due dates) are optional. The full list of data for each type of instance is provided below.
 
+Once the data have been loaded into an object, they are accessible as attributes of the class:
+
+```
+print('The number of jobs is {}.format(instance.jobs))
+
+```
+
 
