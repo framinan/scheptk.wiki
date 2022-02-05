@@ -18,3 +18,5 @@ print('The completion time of the sequence is {}'.format(completion_time))
 ```
 
 
+The program starts by instantiating one of the scheduling layout classes (i.e. `SingleMachine`, `ParallelMachines`,`UnrelatedMachines`, `FlowShop`, `JobShop` or `OpenShop`)
+
