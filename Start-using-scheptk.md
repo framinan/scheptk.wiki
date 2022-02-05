@@ -47,7 +47,9 @@ from scheptk.scheptk import *
 from scheptk.scheptk util *
 
 instance = SingleMachine('test_single.txt')
-
 solution = [1,0,2]
 print('The maximum tardiness of the solution is {}.format(instance.Tmax(solution)))
 ```
+
+
+The first line of the previous example loads the instance of the single machine scheduling problem. The second defines a solution for the problem, in this case a sequence that specifies that job 1 is scheduled first, then job 0 and finally job 2. The third line simply print the maximum tardiness (Tmax) corresponding to the solution.
