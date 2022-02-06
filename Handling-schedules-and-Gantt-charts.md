@@ -29,7 +29,7 @@ sched.print()
 
 # Saving a schedule
 
-If the schedule has been generated autonomously, or is contained in an instance of the class `Schedule`, it can be saved using `save(filename)` instead.
+If the schedule has been generated autonomously, or is contained in an instance of the class `Schedule`, it can be saved using `save(filename)`.
 
 ```
 from scheptk.scheptk import Schedule, Task
@@ -45,7 +45,7 @@ gantt.save('resulting_schedule.sched')
 ```
 
 
-A schedule obtained on a given `instance` using a solution `sol` can be saved using the method `write_schedule(sol, filename)`. 
+A schedule obtained from a given `instance` using a solution `sol`, it can be saved using the method `write_schedule(sol, filename)`. 
 
 ```
 from scheptk.scheptk import OpenShop
