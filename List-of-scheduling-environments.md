@@ -209,6 +209,35 @@ instance.print_schedule(sol, '..\\documentation\\images\\jobshop_sample.png')
 
 # Open Shop
 
+This class serves to model the open shop scheduling problem. Each job has to be processed in all machines in any order (no routing matrix). This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+
+![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/openshop_sample.png)
+
+
+## Atrributes
+
+Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+
+* Mandatory:
+> * `jobs` - number of jobs
+> * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
+
+* Optional:
+> * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
+> * `r` - release dates. The earliest starting time of each job. If not specified, they are assumed to be 0
+> * `dd` - due dates. The due date of each job. If not specified, they are assumed to be infinite
+
+## Instance
+
+A typical instance is the following:
+
+```
+[JOBS=3]
+[MACHINES=3]
+[PT=10,5,18;15,20,6;10,16,8]
+
+```
+
 
 ## Encoding
 
@@ -221,5 +250,20 @@ Solution encoding for a 3 job, 3 machine open shop instance:
 
 
 
-Therefore `sol=[1,4,3,5,2,8,7,6]` indicates that job 1 is first processed on machine 0, then job 1 is processed on machine 1, next job 0 is processed on machine 1 and so forth.
+Therefore `sol=[7,5,4,0,1,6,3,2,8]` indicates that job 1 is first processed on machine 2, then job 2 is processed on machine 1, next job 1 is processed on machine 1, job 0 on machine 0 and so forth.
+
+## Sample code
+
+
+
+
+```
+from scheptk.scheptk import OpenShop
+
+instance = OpenShop('test_openshop.txt')
+sol = [7,5,4,0,1,6,3,2,8]
+print(sol)
+print("Cmax={}".format(instance.Cmax(sol)))
+instance.write_schedule(sol, 'openshop.sch')
+```
 
