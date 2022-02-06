@@ -51,8 +51,9 @@ solution = [3,2,0,1,4]
 
 # Parallel Machines
 
-This class serves to model a (identical) parallel machine scheduling problem. Each job has to be processed in one machine. 
+This class serves to model a (identical) parallel machine scheduling problem. Each job has to be processed in one machine. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
+![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/parallel_sample.png)
 
 
 ## Atrributes
