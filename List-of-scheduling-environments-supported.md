@@ -3,6 +3,8 @@
 
 # Single Machine
 
+This class serves to model a single machine scheduling problem.
+
 ## Atrributes
 
 Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
@@ -17,6 +19,9 @@ Some of the attributes are mandatory and produce an error if not found when load
 
 
 
+
+## Instance
+
 A typical instance is the following:
 
 ```
@@ -28,7 +33,60 @@ A typical instance is the following:
 
 ```
 
+## Solution encoding
+
+A non-idle schedule for a single machine typically consists of providing an order (sequence) in which the jobs are processed in the machine, i.e.
+
+```
+solution = [3,2,0,1,4]
+```
+
+
+## Sample code
+
+
+
 
 
 
 # Parallel Machines
+
+This class serves to model a (identical) parallel machine scheduling problem. Each job has to be processed in one machine. 
+
+## Atrributes
+
+Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+
+* Mandatory:
+> * `jobs` - number of jobs
+> * `pt` - processing times (a list containing the processing time of each job), which is the same in all machines
+* Optional:
+> * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
+> * `r` - release dates. The earliest starting time of each job. If not specified, they are assumed to be 0
+> * `dd` - due dates. The due date of each job. If not specified, they are assumed to be infinite
+
+## Instance
+
+A typical instance is the following:
+
+```
+[PT=2,10,1,1]
+[DD=11,13,13,14]
+[W=2.0,1,1,2]
+[R=0,0,0,0]
+[JOBS=4]
+
+```
+
+## Solution encoding
+
+There are several possibilites for encoding a solution. Perhaps the easiest is to provide an order (sequence) in which the jobs enter the system and assign the job to the machine according to the ECT (Earliest Completion Time) rule, i.e. the job is allocated to the machine that finishes first. Ties are broken according to the index of the machine, so machines with lower index have higher priority for the allocation.
+
+```
+solution = [3,2,0,1,4]
+```
+
+
+## Sample code
+
+
