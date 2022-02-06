@@ -16,7 +16,7 @@ A typical program runs like this:
 
 ```
 from scheptk.scheptk import *
-from scheptk.scheptk util *
+from scheptk.util import *
 
 instance = SingleMachine('test_single.txt')
 sequence = sorted_index_asc(instance.dd)
