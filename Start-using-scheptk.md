@@ -1,6 +1,9 @@
 ## Installation
 
-`scheptk` can be installed using PIP. Copy and paste the command to install it from [here](https://pypi.org/project/scheptk/).
+`scheptk` can be installed using PIP. Copy and paste the command to install it from [here](https://pypi.org/project/scheptk/), or type in the console 
+```
+pip install scheptk
+``` 
 
 ## Overview
 
@@ -46,7 +49,7 @@ print('The number of jobs is {}.format(instance.jobs))
 
 The full list of attributes for each type of layout can be found [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-environments).
 
-A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria.
+A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria. The list of scheduling criteria supported can be found [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-criteria)
 
 ```
 from scheptk.scheptk import *
@@ -59,3 +62,21 @@ print('The maximum tardiness of the solution is {}.format(instance.Tmax(solution
 
 
 The first line of the previous example loads the instance of the single machine scheduling problem. The second defines a solution for the problem, in this case a sequence that specifies that job 1 is scheduled first, then job 0 and finally job 2. The third line simply print the maximum tardiness (Tmax) corresponding to the solution.
+
+# Obtaining schedules
+
+The corresponding no-idle schedule of the solution of an instance can be obtained using `print_schedule(solution)`. Optionally, this schedule can be printed into a `.png` file as `print_schedule(solution, file)`. The following code:
+```
+from scheptk.scheptk import OpenShop
+
+instance = OpenShop('test_openshop.txt')
+sol = [7,5,4,0,1,6,3,2,8]
+instance.print_schedule(sol)
+
+```
+
+produces the following schedule:
+
+![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/openshop_sample.png)
+
+
