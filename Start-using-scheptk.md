@@ -1,3 +1,9 @@
+## Installation
+
+`scheptk` can be installed using PIP. Copy and paste the command to install it from [here](https://pypi.org/project/scheptk/).
+
+## Overview
+
 scheptk contains two main modules:
 
 * `scheptk` where the main scheduling classes and its methods are included.
