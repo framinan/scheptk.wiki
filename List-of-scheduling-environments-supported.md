@@ -83,7 +83,7 @@ A typical instance is the following:
 There are several possibilites for encoding a solution. Perhaps the easiest is to provide an order (sequence) in which the jobs enter the system and assign the job to the machine according to the ECT (Earliest Completion Time) rule, i.e. the job is allocated to the machine that finishes first. Ties are broken according to the index of the machine, so machines with lower index have higher priority for the allocation.
 
 ```
-solution = [6, 2, 0, 3, 1, 4, 7, 5]
+solution = [1, 5, 6, 2, 3, 4, 7, 0]
 ```
 
 
