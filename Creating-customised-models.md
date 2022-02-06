@@ -2,13 +2,9 @@
 
 The models provided in `scheptk` are canonical models that do not include many constraints and objectives that may be found in real-life (such as setups, precedence constraints, or non-regular objectives). There are several functionalities in `scheptk` that allow you to create customised models with minimal effort, as well as solution procedures for these models.
 
-In a nutshell, customised models are children of the `Model` class. The `Model` class contains five methods that should be instantiated by each children class, i.e. 
+In a nutshell, customised models are children of the `Model` class that carry out certain scheduling functions (e.g. which data to store and handle, how to compute the completion times, etc.) in an specific manner. So, in order to create a customised class, we should define the class as a children of the `Model` class and tell it how these specific funcions are carried out in this model. 
 
-* `__init__()`, the constructor where the data of the model are defined
-* `random_solution()` a method that returns a random solution (in a user-defined solution encoding) 
-* `ct(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job on each machine
-* `Cj(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job. Usually it calls the method `ct()` internally.
-* `create_schedule(solution)` a method that returns an instance of the `Schedule` class containing the schedule corresponding to the `solution` specified.
+
  
 Once these methods are described for the children class, all functions of `scheptk` should be available for the class. The following code summarises how a class `Assembly_2_machines` can be defined and used. For brevity, `create_schedule()` and `random_solution()` are not implemented, so schedules cannot be visualised or random solutions are obtained. These are detailed later on. 
 
@@ -100,9 +96,20 @@ Roughly speaking, a scheduling model is an abstraction of a real-life scheduling
 In general, there are two types of data in a scheduling problem: input data (the data required to make the scheduling decision) and output data (the data that constitute the decision). For instance, the jobs, machines and processing times are input data of a scheduling model, and an schedule indicating when each job is processed on each machine are output data. For the sake of brevity, the set of input data will be denoted as a _model_, and output data 
 will be denoted as _schedule_.
 
-Both types can be persistent (i.e. we might want to save them in a file and store them after the program is run), or temporary (i.e. we might want to load them in the memory of the program to use them). In `scheptk`, persistent data are stored in files and specified by tags
+Both types can be persistent (i.e. we might want to save them in a file and store them after the program is run), or temporary (i.e. we might want to load them in the memory of the program to use them). In `scheptk`, persistent data are stored in files and specified by tags, and there are to functions in `util` to read and write tags from and to files, and to visualize them:
+
+* `read_tag(filename, tag)` 
+* `write_tag(tag, value, filename)`
+* `print_tag()`
 
 
 ## The `Model` class
 
-The model class is the parent class of all scheduling models in `scheptk`. It contains some attributes that are common to all scheduling models.
+The model class is the parent class of all scheduling models in `scheptk`. The `Model` class contains five methods that should be instantiated by each children class, i.e. 
+
+* `__init__()`, the constructor where the data of the model are defined
+* `random_solution()` a method that returns a random solution (in a user-defined solution encoding) 
+* `ct(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job on each machine
+* `Cj(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job. Usually it calls the method `ct()` internally.
+* `create_schedule(solution)` a method that returns an instance of the `Schedule` class containing the schedule corresponding to the `solution` specified.
+
