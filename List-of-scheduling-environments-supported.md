@@ -53,6 +53,8 @@ solution = [3,2,0,1,4]
 
 This class serves to model a (identical) parallel machine scheduling problem. Each job has to be processed in one machine. 
 
+
+
 ## Atrributes
 
 Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
@@ -70,11 +72,9 @@ Some of the attributes are mandatory and produce an error if not found when load
 A typical instance is the following:
 
 ```
-[PT=2,10,1,1]
-[DD=11,13,13,14]
-[W=2.0,1,1,2]
-[R=0,0,0,0]
-[JOBS=4]
+[PT=2,10,4,5,7,9,1,8]
+[JOBS=8]
+[MACHINES=3]
 
 ```
 
@@ -83,7 +83,7 @@ A typical instance is the following:
 There are several possibilites for encoding a solution. Perhaps the easiest is to provide an order (sequence) in which the jobs enter the system and assign the job to the machine according to the ECT (Earliest Completion Time) rule, i.e. the job is allocated to the machine that finishes first. Ties are broken according to the index of the machine, so machines with lower index have higher priority for the allocation.
 
 ```
-solution = [3,2,0,1,4]
+solution = [6, 2, 0, 3, 1, 4, 7, 5]
 ```
 
 
