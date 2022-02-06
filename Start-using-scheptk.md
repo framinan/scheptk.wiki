@@ -80,3 +80,6 @@ produces the following schedule:
 ![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/openshop_sample.png)
 
 
+The manipulation of the schedules and Gantt charts is discussed [here](https://github.com/framinan/scheptk/wiki/Handling-schedules-and-Gantt-charts).
+
+
