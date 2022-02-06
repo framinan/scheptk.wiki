@@ -147,3 +147,63 @@ instance.print_schedule(sequence)
 
 makespan = instance.Cmax(sequence)
 ```
+
+
+# Job Shop
+
+This class serves to model the jobshop scheduling problem. Each job has to be processed in all machines in an order given by a routing matrix. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+
+![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/jobshop_sample.png)
+
+
+## Atrributes
+
+Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+
+* Mandatory:
+> * `jobs` - number of jobs
+> * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
+> * `rt` - routing matrix. It is a list of lists, i.e. a list containing the routing of each jobs across the machines, so `instance.rt[j]` indicates the routing of job `j`, i.e. a list of the machines to be visited by the job so `instance.rt[j][i]` indicates the machine to be visited by job `j` in the i-th order.
+
+* Optional:
+> * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
+> * `r` - release dates. The earliest starting time of each job. If not specified, they are assumed to be 0
+> * `dd` - due dates. The due date of each job. If not specified, they are assumed to be infinite
+
+## Instance
+
+A typical instance is the following:
+
+```
+[JOBS=5]
+[MACHINES=4]
+[PT=31,19,23,13,33;41,55,42,22,5;25,3,27,14,57;30,34,6,13,19]
+[RT=0,1,2,3;3,1,0,2;2,0,1,3;1,3,2,0;3,0,2,1]
+[DD=300,0,0,0,0]
+[R=0,0,0,0,0]
+
+```
+
+## Solution encoding
+
+There are several possibilites for encoding a solution in a Job Shop. Perhaps the easiest is to provide an extended sequence where the jobs iteratively are assigned to the corresponding machine in their routing. `solution =[4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]` indicates that first job 4 is assigned to its first machine in its routing matrix, then job 4 is assigned to its second machine, then job 3 is assigned to its first job, etc.
+
+
+## Sample code
+
+
+
+
+```
+from scheptk.scheptk import JobShop
+
+
+instance = JobShop('test_jobshop.txt')
+sol = [4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]
+print(sol)
+print('Cmax={}'.format(instancia.Cmax(sol)))
+print('SumCj={}'.format(instancia.SumCj(sol)))
+instance.write_schedule(sol, 'jobshop.sch')
+instance.print_schedule(sol, '..\\documentation\\images\\jobshop_sample.png')
+```
+
