@@ -201,8 +201,8 @@ from scheptk.scheptk import JobShop
 instance = JobShop('test_jobshop.txt')
 sol = [4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]
 print(sol)
-print('Cmax={}'.format(instancia.Cmax(sol)))
-print('SumCj={}'.format(instancia.SumCj(sol)))
+print('Cmax={}'.format(instance.Cmax(sol)))
+print('SumCj={}'.format(instance.SumCj(sol)))
 instance.write_schedule(sol, 'jobshop.sch')
 instance.print_schedule(sol, '..\\documentation\\images\\jobshop_sample.png')
 ```
