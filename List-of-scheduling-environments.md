@@ -207,3 +207,6 @@ instance.write_schedule(sol, 'jobshop.sch')
 instance.print_schedule(sol, '..\\documentation\\images\\jobshop_sample.png')
 ```
 
+
+
+
