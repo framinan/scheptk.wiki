@@ -1,6 +1,6 @@
 # Overview
 
-The models provided in `scheptk` are canonical models that do not include many constraints and objectives that may be found in real-life. There are several functionalities in `scheptk` that allow you to create customised models with minimal effort, as well as solution procedures for these models. 
+The models provided in `scheptk` are canonical models that do not include many constraints and objectives that may be found in real-life (such as setups, precedence constraints, or non-regular objectives). There are several functionalities in `scheptk` that allow you to create customised models with minimal effort, as well as solution procedures for these models. 
 
 Roughly speaking, a scheduling model is an abstraction of a real-life scheduling problem where the decision problem can be modelled using a set of data, constraints, and objectives (criteria). Data in a scheduling model can be stored in a persistent manner (i.e. a file or a database), or loaded in the computer memory while running the program (i.e. variables, or the attributes of a model class). Constraints in a scheduling model usually determine how the jobs are processed in the machines, therefore are implemented as methods of the model class. These constraints determine the value of certain magnitudes of interest (criteria), so the objectives are also methods of the class. 
 
