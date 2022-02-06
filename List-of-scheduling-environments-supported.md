@@ -98,7 +98,7 @@ solution = [1, 5, 6, 2, 3, 4, 7, 0]
 
 This class serves to model the permutation flowshop scheduling problem. Each job has to be processed in all machines in the same order. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/parallel_sample.png)
+![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/flowshop_sample.png)
 
 
 ## Atrributes
@@ -107,7 +107,7 @@ Some of the attributes are mandatory and produce an error if not found when load
 
 * Mandatory:
 > * `jobs` - number of jobs
-> * `pt` - processing times (a list containing the processing time of each job), which is the same in all machines
+> * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
 * Optional:
 > * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
 > * `r` - release dates. The earliest starting time of each job. If not specified, they are assumed to be 0
@@ -118,9 +118,9 @@ Some of the attributes are mandatory and produce an error if not found when load
 A typical instance is the following:
 
 ```
-[PT=2,10,4,5,7,9,1,8]
-[JOBS=8]
-[MACHINES=3]
+[JOBS=5]
+[MACHINES=4]
+[PT=10,2,12,1,8;8,3,14,1,5;1,5,10,7,12;9,1,4,20,4]
 
 ```
 
@@ -129,8 +129,21 @@ A typical instance is the following:
 There are several possibilites for encoding a solution. Perhaps the easiest is to provide an order (sequence) in which the jobs enter the system and assign the job to the machine according to the ECT (Earliest Completion Time) rule, i.e. the job is allocated to the machine that finishes first. Ties are broken according to the index of the machine, so machines with lower index have higher priority for the allocation.
 
 ```
-solution = [1, 5, 6, 2, 3, 4, 7, 0]
+solution = [0,1,4,3,2]
 ```
 
 
 ## Sample code
+
+
+
+
+```
+from scheptk.scheptk import FlowShop
+
+instance = FlowShop("test_flowshop.txt")
+sequence = [0,1,4,3,2]
+instance.print_schedule(sequence)
+
+makespan = instance.Cmax(sequence)
+```
