@@ -207,6 +207,19 @@ instance.write_schedule(sol, 'jobshop.sch')
 instance.print_schedule(sol, '..\\documentation\\images\\jobshop_sample.png')
 ```
 
+# Open Shop
 
 
+## Encoding
+
+Solution encoding for a 3 job, 3 machine open shop instance:
+
+| Operation  | 0     | 1     | 2     | 3    | 4    | 5    | 6    | 7    | 8    |
+| ----------- | ---- |----    |----  |----  |----  |----  |----  |----  |---- |
+| Machine    | 0     | 0     | 0     | 1    | 1    | 1    | 2    | 2    |  2    |
+| Job        | 0     | 1     | 2     |0     | 1     | 2     |0     | 1     | 2     |
+
+
+
+Therefore `sol=[1,4,3,5,2,8,7,6]` indicates that job 1 is first processed on machine 0, then job 1 is processed on machine 1, next job 0 is processed on machine 1 and so forth.
 
