@@ -1,4 +1,6 @@
-# Min-max type (minimize the maximum value):
+# Min-max type:
+
+These criteria minimize the maximum value of a job-level indicator:
 
  * `Cmax(solution)` - minimize makespan or maximum completion time of the solution
  * `Emax(solution)` - minimize maximum earliness of the solution
@@ -11,7 +13,9 @@
  * `WjLmax(solution)` - minimize weighted maximum lateness of the solution
  * `WjTmax(solution)` - minimize weighted maximum tardiness of the solution
 
-# Min-sum type (minimize the sum of a value):
+# Min-sum type:
+
+These criteria minimize the sum of a job-level indicator:
 
  * `SumCj(solution)` - minimize the sum of the completion times of the jobs in solution
  * `SumEj(solution)` - minimize the sum of the earliness of the jobs in solution
