@@ -26,6 +26,8 @@
  * `SumWjTj(solution)` - minimize the sum of the weighted tardiness of the jobs in solution
  * `SumWjUj(solution)` - minimize the sum of the weighted tardy jobs in solution
 
+# Job-level indicators
 
+The criteria above are the result of the sum or the maximum of job-level indicators, such as the tardiness of each job, or the completion time of each job.
 
 
