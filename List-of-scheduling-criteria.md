@@ -28,6 +28,18 @@
 
 # Job-level indicators
 
-The criteria above are the result of the sum or the maximum of job-level indicators, such as the tardiness of each job, or the completion time of each job.
+The criteria above are the result of the sum or the maximum of job-level indicators, such as the tardiness of each job, or the completion time of each job. These job-level indicators can be computed using the following methods (indeed these methods are called to obtain the criteria above):
+
+* `Cj(solution)` - returns a list of the completion times of each job in the solution.
+* `Ej(solution)` - returns a list of the earliness of each job in the solution.
+* `Fj(solution)` - returns a list of the flowtime of each job in the solution.
+* `Lj(solution)` - returns a list of the lateness of each job in the solution.
+* `Tj(solution)` - returns a list of the tardiness of each job in the solution.
+* `Uj(solution)` - returns a list indicating if a job in the solution is tardy, or not.
+
+
+Note that the order of the list is the order of the jobs in the solution.
+
+
 
 
