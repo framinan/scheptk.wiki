@@ -3,7 +3,9 @@
 
 # Single Machine
 
-This class serves to model a single machine scheduling problem.
+This class serves to model a single machine scheduling problem, where a set of jobs have to be processed on a single machine. This is the Gantt chart produced with the instance in the file and the solution procedure in the sample.
+
+![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/single_sample.png)
 
 ## Atrributes
 
@@ -38,13 +40,22 @@ A typical instance is the following:
 A non-idle schedule for a single machine typically consists of providing an order (sequence) in which the jobs are processed in the machine, i.e.
 
 ```
-solution = [3,2,0,1,4]
+solution = [3,2,0,1]
 ```
 
 
 ## Sample code
 
 
+```
+from scheptk.scheptk import SingleMachine
+
+instance = SingleMachine('test_single.txt')
+solution = [3,2,0,1]
+print('Max. tardiness is {}'.format(instance.Tmax(solution)))
+instance.print_schedule(solution, '..\\documentation\\images\\single_sample.png')
+
+```
 
 
 
