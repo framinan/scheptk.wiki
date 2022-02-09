@@ -102,6 +102,11 @@ solution = [1, 5, 6, 2, 3, 4, 7, 0]
 ## Sample code
 
 
+# Unrelated machines
+
+This class serves to model parallel, but not identical machines. Each job has to be processed in one of these machines, but the processing times are machine-dependent. 
+
+
 
 
 
