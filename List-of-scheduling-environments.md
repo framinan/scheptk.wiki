@@ -109,7 +109,46 @@ This class serves to model parallel, but not identical machines. Each job has to
 ![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/unrelated_sample.png)
 
 
+## Atrributes
 
+Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+
+* Mandatory:
+> * `jobs` - number of jobs
+> * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
+* Optional:
+> * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
+> * `r` - release dates. The earliest starting time of each job. If not specified, they are assumed to be 0
+> * `dd` - due dates. The due date of each job. If not specified, they are assumed to be infinite
+
+## Instance
+
+A typical instance is the following:
+
+```
+[PT=2,10,4,5,7,9,1,8]
+[JOBS=8]
+[MACHINES=3]
+
+```
+
+## Solution encoding
+
+There are several possibilites for encoding a solution. Perhaps the easiest is to provide an order (sequence) in which the jobs enter the system and assign the job to the machine according to the ECT (Earliest Completion Time) rule, i.e. the job is allocated to the machine that would first complete this job. Ties are broken according to the index of the machine, so machines with lower index have higher priority for the allocation.
+
+```
+solution = [5, 1, 4, 2, 3, 0]
+```
+
+
+## Sample code
+
+```
+from scheptk.scheptk import UnrelatedMachines
+instancia = UnrelatedMachines('test_unrelated.txt')
+sequence = [5, 1, 4, 2, 3, 0]
+print(sequence)
+```
 
 
 # Flow Shop
