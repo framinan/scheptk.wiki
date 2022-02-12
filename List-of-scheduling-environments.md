@@ -126,9 +126,9 @@ Some of the attributes are mandatory and produce an error if not found when load
 A typical instance is the following:
 
 ```
-[PT=2,10,4,5,7,9,1,8]
-[JOBS=8]
-[MACHINES=3]
+[JOBS=6]
+[MACHINES=2]
+[PT=5,13,5,2,8,6;9,12,10,4,3,10]
 
 ```
 
