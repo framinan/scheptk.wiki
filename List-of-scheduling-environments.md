@@ -104,7 +104,9 @@ solution = [1, 5, 6, 2, 3, 4, 7, 0]
 
 # Unrelated machines
 
-This class serves to model parallel, but not identical machines. Each job has to be processed in one of these machines, but the processing times are machine-dependent. 
+This class serves to model parallel, but not identical machines. Each job has to be processed in one of these machines, but the processing times are machine-dependent.  This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+
+![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/unrelated_sample.png)
 
 
 
@@ -134,15 +136,15 @@ Some of the attributes are mandatory and produce an error if not found when load
 A typical instance is the following:
 
 ```
-[JOBS=5]
-[MACHINES=4]
-[PT=10,2,12,1,8;8,3,14,1,5;1,5,10,7,12;9,1,4,20,4]
+[JOBS=6]
+[MACHINES=2]
+[PT=5,13,5,2,8,6;9,12,10,4,3,10]
 
 ```
 
 ## Solution encoding
 
-There are several possibilites for encoding a solution. Perhaps the easiest is to provide an order (sequence) in which the jobs enter the system and assign the job to the machine according to the ECT (Earliest Completion Time) rule, i.e. the job is allocated to the machine that finishes first. Ties are broken according to the index of the machine, so machines with lower index have higher priority for the allocation.
+A sequence indicating the order in which the jobs are going to be processed in all machines.
 
 ```
 solution = [0,1,4,3,2]
@@ -156,8 +158,7 @@ solution = [0,1,4,3,2]
 
 ```
 from scheptk.scheptk import FlowShop
-
-instance = FlowShop("test_flowshop.txt")
+instance = FlowShop('test_flowshop.txt')
 sequence = [0,1,4,3,2]
 instance.print_schedule(sequence)
 
