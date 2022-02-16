@@ -196,7 +196,6 @@ As it can be seen, the completion times returned include some zeros if the job i
            # update completion times
            ct_jobs[jobs_involved.index(job)] = curr_completion_time
            ct_machines[machine] = curr_completion_time
-           #print("index={}, machine={}".format(index,machine))
            ct[machine][jobs_involved.index(job)] = curr_completion_time
 
            # update number of operations for the job
