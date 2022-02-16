@@ -5,7 +5,7 @@
 pip install scheptk
 ``` 
 
-If you have `scheptk` already installed, make sure to have the latest version by typing
+If you have `scheptk` already installed, make sure to have the latest [version](https://pypi.org/project/scheptk/) by typing
 
 ```
 pip install --upgrade scheptk
