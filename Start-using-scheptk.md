@@ -5,6 +5,19 @@
 pip install scheptk
 ``` 
 
+If you have `scheptk` already installed, make sure to have the latest version by typing
+
+```
+pip install --upgrade scheptk
+```
+
+The installed version of `scheptk` can be checked by typing
+
+```
+pip show scheptk
+```
+
+
 ## Overview
 
 scheptk contains two main modules:
