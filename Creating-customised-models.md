@@ -13,7 +13,7 @@ from scheptk.util import *
 class Assembly_2_machines(Model):
 
     # constructor of the class: define the data (temporary=attributes, persistent=tags in the file)
-   def __init__(self, filename):
+    def __init__(self, filename):
 
         self.jobs = read_tag(filename,'JOBS')
         self.pt = read_tag(filename,'PT')
