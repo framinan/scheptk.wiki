@@ -72,11 +72,12 @@ Roughly speaking, a scheduling model is an abstraction of a real-life scheduling
 In general, there are two types of data in a scheduling problem: input data (the data required to make the scheduling decision) and output data (the data that constitute the decision). For instance, the jobs, machines and processing times are input data of a scheduling model, and an schedule indicating when each job is processed on each machine are output data. For the sake of brevity, the set of input data will be denoted as a _model_, and output data 
 will be denoted as _schedule_.
 
-Both types can be persistent (i.e. we might want to save them in a file and store them after the program is run), or temporary (i.e. we might want to load them in the memory of the program to use them). In `scheptk`, persistent data are stored in files and specified by tags, and there are to functions in `util` to read and write tags from and to files, and to visualize them:
+Both types can be persistent (i.e. we might want to save them in a file and store them after the program is run), or temporary (i.e. we might want to load them in the memory of the program to use them). In `scheptk`, persistent data are stored in files and specified by tags, and there are some functions in `util` to read and write tags from and to files, and to edit and visualize them:
 
 * `read_tag(filename, tag)` 
 * `write_tag(tag, value, filename)`
 * `print_tag()`
+* `edit_tag(tag, value, filename)`
 
 
 ## The `Model` class
