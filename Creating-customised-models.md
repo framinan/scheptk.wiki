@@ -142,6 +142,17 @@ which is certainly more visual although less simple. In any case, it is very imp
 
 A sensible question at this point is, Why the order of the jobs has to be returned by the function? Is not this information already known? The answer is, in general, no, as there are encoding schemes (such as the codification used by `JobShop` or `OpenShop`) where the solution provided to `ct()` is not the sequence or order of the jobs. However, this is not the case if the solution encoding is simply the sequence of the jobs. However, since the methods related to Gantt charts are defined at the parent level (the `Model` class), then `ct()` has to be written always in the same way regardless the layout. 
 
+It is also important to remark again that `ct()` returns a matrix (a list of lists) with as many rows as the number of machines, and as many columns as  the number of jobs in the solution (__not the total number of jobs__). This difference is important for instance when one wants to deal with partial sequences (which represent partial solutions in many problems) and not with full sequences. This can be illustrated by the following example in the `SingleMachine`layout using the instance :
+
+```
+instance = SingleMachine('test_single.txt')
+solution = [3,1]
+completion_times, order_ct = instance.ct(solution)
+print( completion_times )
+```
+
+
+
 In the following we can see another example of the method `ct()` for the case of `UnrelatedMachines`:
 
 ```
