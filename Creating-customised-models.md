@@ -129,7 +129,7 @@ which is certainly more visual although less simple. In any case, it is very imp
 
 
 
-* `ct(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job on each machine AND the order in which the jobs are specified in ct. Next, the code for the `ct()` method in the single machine case is included:
+* `ct(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job __in the solution__ on each machine AND the order in which the jobs are specified in ct. Next, the code for the `ct()` method in the single machine case is included:
 
 ```
     def ct(self,sequence):
