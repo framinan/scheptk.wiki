@@ -128,7 +128,6 @@ and the corresponding `__init__(filename)` method would be
 which is certainly more visual although less simple. In any case, it is very important that the attribute processing times are stored in the standard way, i.e. `self.pt[i][j]` is a list containing, for each machine, the processing time of each job on this machine, or (in the case of a single machine) `self.pt[j]` is a list containing the processing time of each job. If this structure for the processing times is not followed, then it is likely that the functionalities related to the Gantt charts do not work properly. In this case, however, it is always possible to use the class `Schedule` to produce and _ad-hoc_ chart.
 
 
-
 * `ct(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job __in the solution__ on each machine AND the order in which the jobs are specified in ct. Next, the code for the `ct()` method in the single machine case is included:
 
 ```
@@ -140,18 +139,36 @@ which is certainly more visual although less simple. In any case, it is very imp
         return [completion_time], sequence
 ```
 
-A sensible question at this point is, Why the order of the jobs has to be returned by the function? Is not this information already known? The answer is, in general, no, as there are encoding schemes (such as the codification used by `JobShop` or `OpenShop`) where the solution provided to `ct()` is not the sequence or order of the jobs. However, this is not the case if the solution encoding is simply the sequence of the jobs. However, since the methods related to Gantt charts are defined at the parent level (the `Model` class), then `ct()` has to be written always in the same way regardless the layout. 
-
-It is also important to remark again that `ct()` returns a matrix (a list of lists) with as many rows as the number of machines, and as many columns as  the number of jobs in the solution (__not the total number of jobs__). This difference is important for instance when one wants to deal with partial sequences (which represent partial solutions in many problems) and not with full sequences. This can be illustrated by the following example in the `SingleMachine`layout using the instance :
+It is important to remark that `ct()` returns a matrix (a list of lists) with as many rows as the number of machines, and as many columns as the number of jobs in the solution (__not the total number of jobs__). This difference is important for instance when one wants to deal with partial sequences (which represent partial solutions in many problems) and not with full sequences. This can be illustrated by the following example in the `SingleMachine` layout using the same 4-jobs instance that has been used to illustrate `SingleMachine` in another section of the wiki:
 
 ```
 instance = SingleMachine('test_single.txt')
 solution = [3,1]
 completion_times, order_ct = instance.ct(solution)
-print( completion_times )
+print( 'Completion times: , completion_times )
+print( 'Order of the jobs in the partial solution:', order_ct )
 ```
 
+The execution of this code provides the following output:
 
+```
+
+----- Reading SingleMachine instance data from file test_single.txt -------
+[JOBS=4]
+[PT=2,10,1,1]
+[W=2.0,1,1,2]
+[DD=11,13,13,14]
+[R=0,0,0,0]
+----- end of SingleMachine instance data from file test_single.txt -------
+Completion times: [[1, 11]]
+Order of the jobs in the partial solution: [3, 1]
+
+```
+
+As it can be seen, the `completion_time` list returned is composed of one element (one machine, a row), in turn composed of two elements (two jobs, the columns). It is not a one machine, four jobs matrix even if in the instance there are 4 jobs. Failing to return the completion times in this way might result in problems when calculating the indicators of partial measures.
+
+
+A sensible question at this point is, Why the order of the jobs has to be returned by the function? Is not this information already known? The answer is, in general, no, as there are encoding schemes (such as the codification used by `JobShop` or `OpenShop`) where the solution provided to `ct()` is not the sequence or order of the jobs. However, this is not the case if the solution encoding is simply the sequence of the jobs. However, since the methods related to Gantt charts are defined at the parent level (the `Model` class), then `ct()` has to be written always in the same way regardless the layout. 
 
 In the following we can see another example of the method `ct()` for the case of `UnrelatedMachines`:
 
