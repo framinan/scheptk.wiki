@@ -5,7 +5,7 @@
 
 This class serves to model a single machine scheduling problem, where a set of jobs have to be processed on a single machine. This is the Gantt chart produced with the instance in the file and the solution procedure in the sample.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/single_sample.png)
+[[/images/single_sample.png]]
 
 ## Atrributes
 
