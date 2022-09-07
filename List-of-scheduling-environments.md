@@ -64,7 +64,7 @@ instance.print_schedule(solution, '..\\documentation\\images\\single_sample.png'
 
 This class serves to model a (identical) parallel machine scheduling problem. Each job has to be processed in one machine. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/parallel_sample.png)
+[[/images/parallel_sample.png]]
 
 
 ## Atrributes
@@ -106,8 +106,7 @@ solution = [1, 5, 6, 2, 3, 4, 7, 0]
 
 This class serves to model parallel, but not identical machines. Each job has to be processed in one of these machines, but the processing times are machine-dependent.  This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/unrelated_sample.png)
-
+[[/images/unrelated_sample.png]]
 
 ## Atrributes
 
@@ -155,8 +154,8 @@ print(sequence)
 
 This class serves to model the permutation flowshop scheduling problem. Each job has to be processed in all machines in the same order. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/flowshop_sample.png)
 
+[[/images/flowshop_sample.png]]
 
 ## Atrributes
 
@@ -209,8 +208,8 @@ makespan = instance.Cmax(sequence)
 
 This class serves to model the jobshop scheduling problem. Each job has to be processed in all machines in an order given by a routing matrix. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/jobshop_sample.png)
 
+[[/images/jobshop_sample.png]]
 
 ## Atrributes
 
