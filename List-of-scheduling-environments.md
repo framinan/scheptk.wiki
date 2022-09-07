@@ -267,7 +267,6 @@ instance.print_schedule(sol, '..\\documentation\\images\\jobshop_sample.png')
 
 This class serves to model the open shop scheduling problem. Each job has to be processed in all machines in any order (no routing matrix). This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/openshop_sample.png)
 [[/images/openshop_sample.png]]
 
 ## Atrributes
