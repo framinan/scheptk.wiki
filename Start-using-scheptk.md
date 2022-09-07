@@ -62,7 +62,7 @@ print('The number of jobs is {}.format(instance.jobs))
 
 The full list of attributes for each type of layout can be found [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-environments).
 
-A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria. The list of scheduling criteria supported can be found [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-criteria) or [here](List-of-scheduling-criteria.md)
+A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria. The list of scheduling criteria supported can be found [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-criteria) or [[here|List-of-scheduling-criteria]]
 
 ```
 from scheptk.scheptk import *
