@@ -102,8 +102,8 @@ instance.print_schedule(sequence, 'flowshop_sample.png')
 
 The following image is printed:
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/flowshop_sample.png)
 
+[[/images/flowshop_sample.png]]
 
 Alternatively, use `create_schedule()` to first obtain the schedule and later print it with the `print()` method, i.e.
 
@@ -141,7 +141,7 @@ gantt.print('figure.png')
 
 The schedule generated is the following:
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/sched_aut.png)
+[[/images/sched_aut.png]]
 
 # Printing Schedules of Customised Models
 
@@ -152,7 +152,7 @@ In general, a `Schedule` shows a Gantt chart with the evolution of the state of 
 - The machine may be unavailable for processing a job (even if the job is available) as a set-up operation, maintenance process, breakdown, or another incidence makes the machine unavailable. This time period is denoted as `NAP`  (Non Availabiliy Period) :-)
 
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/Tasks_NA_sample.png)
+[[/images/Tasks_NA_sample.png]]
 
 In the figure we can see the three periods in a `SingleMachine` layout. From period 0 to 10 the machine is idle (in this case it is because the job has a release date of 10 units). From period 10 to 48 the machine is processing J2. From period 48 to 73 there is a setup of 25 time units in order to prepare the tool from J2 to J0, and from time 73 to 93, job 0 is processed.
 
@@ -192,7 +192,7 @@ gantt.print()
 
 creates tasks and NAP and add them to the schedule in the figure 
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/Several_NAP_sample.png)
+[[/images/Several_NAP_sample.png]]
 
 ## Advanced usage of Gantt charts: An example
 
@@ -268,11 +268,10 @@ print('Makespan=',instance.Cmax(solution))
 print(solution)
 ```
 
-
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/SingleMachineSetUp_No_NAP_sample.png)
+[[/images/SingleMachineSetUp_No_NAP_sample.png]]
 
 then the makespan is correctly computed, but when the schedule is printed, there is a void of 25 periods between the processing time of job 0 and that of job 2. This void corresponds to the setup induced when job 0 is processed after job 2 (see setup matrix). If the setups are entered in the `Schedule`as non-availability periods, then they could appear in the schedule. This is the goal of the third method (`print_schedule`). The first line of this method is to call the `ct` nethod to obtain the completion times (as later these completion times would be used). The second line simply calls the method `create_schedule` of the parent class `Model`. This line will create a standard schedule using the solution, that is, it will create all tasks corresponding to the solution without the NAPs. Then the NAPs are added to the schedule: the first line (`gantt.add_NAP(NAP(0,0, self.sj[solution[0]][solution[0]],'SETUP'))`) adds a NAP starting at time zero and finishing at the time required for the initial setup. The label of the NAP is `SETUP`. The rest of the non availability periods are added using a loop: the starting time is computed (completion time minus setup minus processing time), and then are added. The last line simply prints the schedule, now with all setup times properly set, as it can be seen in the figure.
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/SingleMachineSetUp_NAP_sample.png)
+[[/images/SingleMachineSetUp_NAP_sample.png]]
 
 By the way, the figure shows another feature related to printing the Gantt charts: if the NAPs are of zero length (as it happens with the job 2), then the NAP is not printed. 
