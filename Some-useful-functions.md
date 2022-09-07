@@ -53,3 +53,77 @@ print(ordered_processing_times)
 ```
 
 produces the output `[69, 28, 12, 10, 5]`
+
+
+# Obtaining a random sequence
+
+Many solutions of scheduling problems take the form of a sequence of jobs, i.e. `solution=[2,1,4,3]`. The function `random_sequence(size)` produces a random sequence of lenth `size`, i.e. the following code
+
+```
+from scheptk.util import random_sequence
+random_seq = random_sequence(8)
+print(random_seq)
+```
+
+produces the following output (note the sequence is random, so it might be different every time)
+
+```
+[4, 5, 1, 6, 0, 2, 3, 7]
+```
+
+For those interested in random numbers generation, note that `random_sequence()` does not initialise the seed in the pseudorandom stream.
+
+# Tags
+
+Tags are the main way for `scheptk` to handle scheduling data. Most of the times, this is done by the scheduling models, but in the case that one might want to develop [[customised scheduling models|Creating-customised-models]], then some of the following functions are needed:
+
+* `write_tag(tag_name, tag_value, filename)` to write a tag
+* `read_tag(filename, tag_name)` to read a tag
+* `edit_tag(tag_name, tag_value, filename)` to edit an existing tag
+
+
+
+
+These functions are discussed in the next subsections.
+
+## Writing tags
+
+The function `write_tag(tag_name, tag_value, filename)` writes an additional line in `filename` containing the `tag_name` tag with the value in `tag_value`. Note that `tag_value` may be an scalar, a list, or a list of lists. The following code 
+
+```
+from scheptk.util import write_tag
+
+write_tag('JOBS',3,'data.txt')
+write_tag('PROCESSING_TIMES',[10,45,30],'data.txt')
+write_tag('SETUP_TIMES',[[10,4,3],[2,6,7],[9,12,1]],'data.txt')
+```
+
+produces the following output
+
+```
+[JOBS=3]
+[PROCESSING_TIMES=10,45,30]
+[SETUP_TIMES=10,4,3;2,6,7;9,12,1]
+```
+
+## Reading a tag from a file
+
+The function `read_tag(filename, tag_name)` opens the file `filename` and searchs for a tag named `tag_name` (an error is launched if the filename is not found). If the tag is found, it returns the value of the tag (whether it is a scalar, list, or list of lists). If the tag is not found, it returns -1. The following code
+
+
+```
+from scheptk.util import read_tag
+
+setups = read_tag('data.txt','SETUP_TIMES')
+print(setups)
+```
+
+returns (assumed that `data.txt` contains the output as in the file described in [Writing tags](#writing-tags))
+
+```
+[[10, 4, 3], [2, 6, 7], [9, 12, 1]]
+```
+
+## Editing tags
+
+The function `edit_tag(tag_name, tag_value, filename)` opens the file `filename` and searchs for a tag named `tag_name` (an error is launched if the filename is not found). If the tag is found, it edits the content of the tag (substituting it with `tag_value`) and returns the line of the file where the tag was found. If the tag is not found, it returns -1. 
