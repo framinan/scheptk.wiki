@@ -50,7 +50,7 @@ The program starts by instantiating one of the scheduling layout classes (i.e. `
 
 In this example, it is defined an instance of a single machine scheduling problem with 3 jobs, each one with the processing times 10,15 and 6, and the due dates 50,65 and 60.
 
-Some of these data (such as the number of jobs and the processing times) are mandatory while others (such as the due dates) are optional. The full list of data for each type of instance is provided [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-environments).
+Some of these data (such as the number of jobs and the processing times) are mandatory while others (such as the due dates) are optional. The full list of data for each type of instance is provided [[here|List-of-scheduling-environments]].
 
 Once the data have been loaded into an object, they are accessible as attributes of the class:
 
@@ -60,9 +60,9 @@ print('The number of jobs is {}.format(instance.jobs))
 ```
 
 
-The full list of attributes for each type of layout can be found [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-environments).
+The full list of attributes for each type of layout can be found [[here|List-of-scheduling-environments]].
 
-A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria. The list of scheduling criteria supported can be found [here](https://github.com/framinan/scheptk/wiki/List-of-scheduling-criteria) or [[here|List-of-scheduling-criteria]]
+A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria. The list of scheduling criteria supported can be found [[here|List-of-scheduling-criteria]]
 
 ```
 from scheptk.scheptk import *
@@ -90,9 +90,10 @@ instance.print_schedule(sol)
 
 produces the following schedule:
 
-![Sample](https://github.com/framinan/scheptk/blob/main/documentation/images/openshop_sample.png)
+[[/images/openshop_sample.png]]
 
 
-The manipulation of the schedules and Gantt charts is discussed [here](https://github.com/framinan/scheptk/wiki/Handling-schedules-and-Gantt-charts).
+
+The manipulation of the schedules and Gantt charts is discussed [[here|Handling-schedules-and-Gantt-charts]].
 
 
