@@ -1,5 +1,6 @@
 # Introduction
 
+In the next sections, the scheduling models (layouts) currently implemented in `scheptk` is listed. The creation and usage of customised scheduling models is discussed [[here|Creating-customised-models]].
 
 # Single Machine
 
