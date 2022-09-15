@@ -1,12 +1,12 @@
 # Introduction
 
 In the next sections, the scheduling models (layouts) currently implemented in `scheptk` is listed. The creation and usage of customised scheduling models is discussed [[here|Creating-customised-models]]. The standard scheduling models implemented in `scheptk` are the following:
-- [Single Machine](#single-machine) (`SingleMachine` model)
-- [Parallel Machines](#parallel-machines) (`ParalleMachines` model)
-- [Unrelated Machines](#unrelated-machines) (`UnrelatedMachines` model)
-- [Flow Shop](#flow-shop) (`FlowShop` model)
-- [Job Shop](#job-shop) (`JobShop` model)
-- [Open Shop](#open-shop) (`OpenShop` model)
+- [Single Machine](#single-machine) (`SingleMachine` class)
+- [Parallel Machines](#parallel-machines) (`ParalleMachines` class)
+- [Unrelated Machines](#unrelated-machines) (`UnrelatedMachines` class)
+- [Flow Shop](#flow-shop) (`FlowShop` class)
+- [Job Shop](#job-shop) (`JobShop` class)
+- [Open Shop](#open-shop) (`OpenShop` class)
 
 
 
