@@ -1,10 +1,18 @@
 # Introduction
 
-In the next sections, the scheduling models (layouts) currently implemented in `scheptk` is listed. The creation and usage of customised scheduling models is discussed [[here|Creating-customised-models]].
+In the next sections, the scheduling models (layouts) currently implemented in `scheptk` is listed. The creation and usage of customised scheduling models is discussed [[here|Creating-customised-models]]. The standard scheduling models implemented in `scheptk` are the following:
+- [Single Machine](#single-machine) (`SingleMachine` model)
+- [Parallel Machines](#parallel-machines) (`ParalleMachines` model)
+- [Unrelated Machines](#unrelated-machines) (`UnrelatedMachines` model)
+- [Flow Shop](#flow-shop) (`FlowShop` model)
+- [Job Shop](#job-shop) (`JobShop` model)
+- [Open Shop](#open-shop) (`OpenShop` model)
+
+
 
 # Single Machine
 
-This class serves to model a single machine scheduling problem, where a set of jobs have to be processed on a single machine. This is the Gantt chart produced with the instance in the file and the solution procedure in the sample.
+The `SingleMachine` class serves to model a single machine scheduling problem, where a set of jobs have to be processed on a single machine. This is the Gantt chart produced with the instance in the file and the solution procedure in the sample.
 
 [[/images/single_sample.png]]
 
@@ -63,7 +71,7 @@ instance.print_schedule(solution, '..\\documentation\\images\\single_sample.png'
 
 # Parallel Machines
 
-This class serves to model a (identical) parallel machine scheduling problem. Each job has to be processed in one machine. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+The `ParallelMachines` class serves to model a (identical) parallel machine scheduling problem. Each job has to be processed in one machine. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
 [[/images/parallel_sample.png]]
 
@@ -105,7 +113,7 @@ solution = [1, 5, 6, 2, 3, 4, 7, 0]
 
 # Unrelated machines
 
-This class serves to model parallel, but not identical machines. Each job has to be processed in one of these machines, but the processing times are machine-dependent.  This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+The `UnrelatedMachines` class serves to model parallel, but not identical machines. Each job has to be processed in one of these machines, but the processing times are machine-dependent.  This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
 [[/images/unrelated_sample.png]]
 
@@ -153,7 +161,7 @@ print(sequence)
 
 # Flow Shop
 
-This class serves to model the permutation flowshop scheduling problem. Each job has to be processed in all machines in the same order. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+The `FlowShop` class serves to model the permutation flowshop scheduling problem. Each job has to be processed in all machines in the same order. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
 
 [[/images/flowshop_sample.png]]
@@ -207,7 +215,7 @@ makespan = instance.Cmax(sequence)
 
 # Job Shop
 
-This class serves to model the jobshop scheduling problem. Each job has to be processed in all machines in an order given by a routing matrix. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+The `JobShop` class serves to model the jobshop scheduling problem. Each job has to be processed in all machines in an order given by a routing matrix. This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
 
 [[/images/jobshop_sample.png]]
@@ -265,7 +273,7 @@ instance.print_schedule(sol, '..\\documentation\\images\\jobshop_sample.png')
 
 # Open Shop
 
-This class serves to model the open shop scheduling problem. Each job has to be processed in all machines in any order (no routing matrix). This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
+The `OpenShop` class serves to model the open shop scheduling problem. Each job has to be processed in all machines in any order (no routing matrix). This is the Gantt chart produced with the instance in the sample and the solution in the solution encoding section.
 
 [[/images/openshop_sample.png]]
 
