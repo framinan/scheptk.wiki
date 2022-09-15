@@ -36,7 +36,7 @@ sequence = sorted_index_asc(instance.dd)
 print('EDD sequence for the instance is: ', end='')
 print(sequence)
 completion_time = instance.SumCj(sequence)
-print('The completion time of the sequence is {}'.format(completion_time))
+print('The total completion time of the sequence is {}'.format(completion_time))
 ```
 
 

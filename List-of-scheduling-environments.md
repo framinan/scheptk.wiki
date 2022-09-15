@@ -38,7 +38,7 @@ A typical instance is the following:
 
 ## Solution encoding
 
-A non-idle schedule for a single machine typically consists of providing an order (sequence) in which the jobs are processed in the machine, i.e.
+A semiactive (no idle) schedule for a single machine typically consists of providing an order (sequence) in which the jobs are processed in the machine, i.e.
 
 ```
 solution = [3,2,0,1]
@@ -242,7 +242,7 @@ A typical instance is the following:
 
 ## Solution encoding
 
-There are several possibilites for encoding a solution in a Job Shop. Perhaps the easiest is to provide an extended sequence where the jobs iteratively are assigned to the corresponding machine in their routing. `solution =[4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]` indicates that first job 4 is assigned to its first machine in its routing matrix, then job 4 is assigned to its second machine, then job 3 is assigned to its first job, etc.
+There are several possibilites for encoding a solution in a Job Shop. Perhaps the easiest is to provide an _extended sequence_ where the jobs iteratively are assigned to the corresponding machine in their routing. `solution =[4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]` indicates that first job 4 is assigned to its first machine in its routing matrix, then job 4 is assigned to its second machine, then job 3 is assigned to its first machine, etc.
 
 
 ## Sample code
@@ -294,9 +294,9 @@ A typical instance is the following:
 ```
 
 
-## Encoding
+## Solution encoding
 
-Solution encoding for a 3 job, 3 machine open shop instance:
+Here it is used the so-called _operations sequence_ solution encoding. Here it is an example of such encoding for a 3 job, 3 machine open shop instance:
 
 | Operation  | 0     | 1     | 2     | 3    | 4    | 5    | 6    | 7    | 8    |
 | ----------- | ---- |----    |----  |----  |----  |----  |----  |----  |---- |
@@ -305,7 +305,7 @@ Solution encoding for a 3 job, 3 machine open shop instance:
 
 
 
-Therefore `sol=[7,5,4,0,1,6,3,2,8]` indicates that job 1 is first processed on machine 2, then job 2 is processed on machine 1, next job 1 is processed on machine 1, job 0 on machine 0 and so forth.
+Therefore `sol=[7,5,4,0,1,6,3,2,8]` indicates that job 1 is first processed on machine 2, then job 2 is processed on machine 1, next job 1 is processed on machine 1, job 0 on machine 0 and so forth. 
 
 ## Sample code
 
