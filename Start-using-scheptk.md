@@ -22,7 +22,7 @@ pip show scheptk
 
 scheptk contains two main modules:
 
-* `scheptk` where the main scheduling classes and its methods are included.
+* `scheptk` where the main scheduling classes and their methods are included.
 * `util` contains a number of functions, some employed by the classes internally.
 
 A typical program runs like this:
@@ -55,7 +55,7 @@ Some of these data (such as the number of jobs and the processing times) are man
 Once the data have been loaded into an object, they are accessible as attributes of the class:
 
 ```
-print('The number of jobs is {}.format(instance.jobs))
+print('The number of jobs is {}'.format(instance.jobs))
 
 ```
 
@@ -66,11 +66,10 @@ A solution for the instance can be entered or computed using some algorithm. Thi
 
 ```
 from scheptk.scheptk import *
-from scheptk.scheptk util *
 
 instance = SingleMachine('test_single.txt')
 solution = [1,0,2]
-print('The maximum tardiness of the solution is {}.format(instance.Tmax(solution)))
+print('The maximum tardiness of the solution is {}'.format(instance.Tmax(solution)))
 ```
 
 
@@ -78,7 +77,7 @@ The first line of the previous example loads the instance of the single machine 
 
 # Obtaining schedules
 
-The corresponding no-idle schedule of the solution of an instance can be obtained using `print_schedule(solution)`. Optionally, this schedule can be printed into a `.png` file as `print_schedule(solution, file)`. The following code:
+The corresponding no-idle schedule of the solution of an instance can be obtained using `print_schedule(solution)`. Optionally, this schedule can be printed into a `.png` or `.jpg` file as `print_schedule(solution, file)`. The following code:
 ```
 from scheptk.scheptk import OpenShop
 
