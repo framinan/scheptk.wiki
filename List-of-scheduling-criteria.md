@@ -1,48 +1,38 @@
-# Min-max type:
-
-These criteria minimize the maximum value of a job-level indicator:
-
- * `Cmax(solution)` - minimize makespan or maximum completion time of the solution
- * `Emax(solution)` - minimize maximum earliness of the solution
- * `Fmax(solution)` - minimize maximum flowtime of the solution
- * `Lmax(solution)` - minimize maximum lateness of the solution
- * `Tmax(solution)` - minimize maximum tardiness of the solution
- * `WjCmax(solution)` - minimize weighted makespan or maximum completion time of the solution
- * `WjEmax(solution)` - minimize weighted maximum earliness of the solution
- * `WjFmax(solution)` - minimize weighted maximum flowtime of the solution
- * `WjLmax(solution)` - minimize weighted maximum lateness of the solution
- * `WjTmax(solution)` - minimize weighted maximum tardiness of the solution
-
-# Min-sum type:
-
-These criteria minimize the sum of a job-level indicator:
-
- * `SumCj(solution)` - minimize the sum of the completion times of the jobs in solution
- * `SumEj(solution)` - minimize the sum of the earliness of the jobs in solution
- * `SumFj(solution)` - minimize the sum of the flowtime of the jobs in solution
- * `SumLj(solution)` - minimize the sum of the lateness of the jobs in solution
- * `SumTj(solution)` - minimize the sum of the tardiness of the jobs in solution
- * `SumUj(solution)` - minimize the sum of the tardy jobs in solution
- * `SumWjCj(solution)` - minimize the sum of the weighted completion times of the jobs in solution
- * `SumWjEj(solution)` - minimize the sum of the weighted earliness of the jobs in solution
- * `SumWjFj(solution)` - minimize the sum of the weighted flowtime of the jobs in solution
- * `SumWjLj(solution)` - minimize the sum of the weighted lateness of the jobs in solution
- * `SumWjTj(solution)` - minimize the sum of the weighted tardiness of the jobs in solution
- * `SumWjUj(solution)` - minimize the sum of the weighted tardy jobs in solution
-
-# Job-level indicators
-
-The criteria above are the result of the sum or the maximum of job-level indicators, such as the tardiness of each job, or the completion time of each job. These job-level indicators can be computed using the following methods (indeed these methods are called to obtain the criteria above):
-
-* `Cj(solution)` - returns a list of the completion times of each job in the solution.
-* `Ej(solution)` - returns a list of the earliness of each job in the solution.
-* `Fj(solution)` - returns a list of the flowtime of each job in the solution.
-* `Lj(solution)` - returns a list of the lateness of each job in the solution.
-* `Tj(solution)` - returns a list of the tardiness of each job in the solution.
-* `Uj(solution)` - returns a list indicating if a job in the solution is tardy, or not.
+Classic scheduling criteria seek to minimize the maximum value or the sum of values across jobs of a [job-level measure](/Measuring-a-solution.md). The first are denoted as [min-max type](#min-max-type) criteria whereas the second are denoted as [min-sum type](#min-sum-type) criteria. Both are presented in the next sections.
 
 
-Note that the order of the list is the order of the jobs in the solution.
+# Min-max type
+
+
+
+ * `Cmax(solution)` - computes the makespan or maximum completion time of the solution given in `solution`.
+ * `Emax(solution)` - computes the maximum earliness of the solution given in `solution`.
+ * `Fmax(solution)` - computes the maximum flowtime of the solution given in `solution`.
+ * `Lmax(solution)` - computes the maximum lateness of the solution given in `solution`.
+ * `Tmax(solution)` - computes the maximum tardiness of the solution given in `solution`.
+ * `max_WjCj(solution)` - computes the weighted makespan or maximum completion time of the given in `solution`.
+ * `max_WjEj(solution)` - computes the weighted maximum earliness of the solution given in `solution`.
+ * `max_WjFj(solution)` - computes the weighted maximum flowtime of the solution given in `solution`.
+ * `max_WjLj(solution)` - computes the weighted maximum lateness of the solution given in `solution`.
+ * `max_WjTj(solution)` - computes the weighted maximum tardiness of the solution given in `solution`.
+ 
+
+# Min-sum type
+
+ * `SumCj(solution)` - computes the sum of the completion times of the solution given in `solution`.
+ * `SumEj(solution)` - computes the sum of the earliness of the solution given in `solution`.
+ * `SumFj(solution)` - computes the sum of the flowtime of the solution given in `solution`.
+ * `SumLj(solution)` - computes the sum of the lateness of the solution given in `solution`.
+ * `SumTj(solution)` - computes the sum of the tardiness of the solution given in `solution`.
+ * `SumUj(solution)` - computes the sum of the tardy jobs in the solution given in `solution`.
+ * `SumWjCj(solution)` - computes the sum of the weighted completion times of the solution given in `solution`.
+ * `SumWjEj(solution)` - computes the sum of the weighted earliness of the solution given in `solution`.
+ * `SumWjFj(solution)` - computes the sum of the weighted flowtime of the solution given in `solution`.
+ * `SumWjLj(solution)` - computes the sum of the weighted lateness of the solution given in `solution`.
+ * `SumWjTj(solution)` - computes the sum of the weighted tardiness of the solution given in `solution`.
+ * `SumWjUj(solution)` - computes the sum of the weighted tardy jobs in the solution given in `solution`.
+
+
 
 
 

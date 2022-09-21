@@ -63,28 +63,21 @@ instance.print_schedule(solution)
 
 and the makespan, the sum of the completion times, or even the Gantt chart can be depicted. In the next sections, the details of this code are provided.
 
-# Introduction to creating scheduling models
+
+# The `Model` class
 
 Roughly speaking, a scheduling model is an abstraction of a real-life scheduling problem where the decision problem can be modelled using a set of data, constraints, and objectives (criteria). Data in a scheduling model can be stored in a persistent manner (i.e. a file or a database), or loaded in the computer memory while running the program (i.e. variables, or the attributes of a model class). Constraints in a scheduling model usually determine how the jobs are processed in the machines, therefore are implemented as methods of the model class. These constraints determine the value of certain magnitudes of interest (criteria), so the objectives are also methods of the class. 
 
-# Data
+The `Model` class is the parent class of all scheduling models in `scheptk`. All scheduling models (e.g. `SingleMachine`, `JobShop`) are _children_ classes of `Model`. `Model` already implements a lot of methods that are model-independent once we define which input data requires our model and how these data are going to be used to compute the completion times. Therefore, to create a customised scheduling model we _only_ need to create a children class of `Model` (so all generic methods for `Model` are _inherited_ and can be used in the customised model), and specify in this children class the two following methods:
 
-In general, there are two types of data in a scheduling problem: input data (the data required to make the scheduling decision) and output data (the data that constitute the decision). For instance, the jobs, machines and processing times are input data of a scheduling model, and an schedule indicating when each job is processed on each machine are output data. For the sake of brevity, the set of input data will be denoted as a _model_, and output data 
-will be denoted as _schedule_.
+* `__init__(filename)`. This is the _constructor_ of the class, so each time an instance of the class is created, it executes this method. We will use this constructor to specify a filename with a set of corresponding tags that weill be stored into attributes of the class (for instance, the file may contain a tag named `JOBS` that will be loaded into an attribute named `jobs`). The rules to write the constructor are described in detail [here](#implementing-a-constructor-for-the-customised-model).
 
-Both types can be persistent (i.e. we might want to save them in a file and store them after the program is run), or temporary (i.e. we might want to load them in the memory of the program to use them). In `scheptk`, persistent data are stored in files and specified by tags, and there are some functions in `util` to read and write tags from and to files, and to edit and visualize them:
-
-* `read_tag(filename, tag)` 
-* `write_tag(tag, value, filename)`
-* `print_tag()`
-* `edit_tag(tag, value, filename)`
+* `ct(solution)`. In this method it is specified the manner in which the completion times for the jobs in a solution are computed on each machine. This is clearly model-dependent (it is not the same e.g. in a standard flowshop than in a no-idle flowshop), so it has to be specifically written for the customised model. The rules to write `ct` are described in detail [here](#implementing-a-method-to-compute-the-completion-times).
 
 
-## The `Model` class
+## Implementing a constructor for the customised model 
 
-The model class is the parent class of all scheduling models in `scheptk`. The `Model` class contains two methods that should be instantiated by each children class, i.e. 
-
-* `__init__(filename)`, the constructor where the data of the model are defined. Basically, in this function we will define what attributes would have the customised model, and what is the tag name that we will use to read them from a file. Typically, the `__init(filename)__` will contain lines of code like the following one: `self.`_attr_` = read_tag(filename, `_attr_tag_`)` where _attr_ is the name of the attribute (such as `jobs`, `machines`, `setups`, etc) and _attr_tag_ is the corresponding tag in the file (such as `'JOBS'`, `'MACHINES'`, `'SETUPS'`, etc). In the example of the `Assembly_2_machines` class, the input file would read something like:
+As it has been mentioned above, `__init__(filename)` is the constructor where the data of the model are defined. Basically, in this function we will define what attributes would have the customised model, and what is the tag name that we will use to read them from a file. Typically, the `__init(filename)__` will contain lines of code like the following one: `self.`_attr_` = read_tag(filename, `_attr_tag_`)` where _attr_ is the name of the attribute (such as `jobs`, `machines`, `setups`, etc) and _attr_tag_ is the corresponding tag in the file (such as `'JOBS'`, `'MACHINES'`, `'SETUPS'`, etc). In the example of the `Assembly_2_machines` class, the input file would read something like:
 
 
 ```
@@ -125,10 +118,12 @@ and the corresponding `__init__(filename)` method would be
 
 ```
 
-which is certainly more visual although less simple. In any case, it is very important that the attribute processing times are stored in the standard way, i.e. `self.pt[i][j]` is a list containing, for each machine, the processing time of each job on this machine, or (in the case of a single machine) `self.pt[j]` is a list containing the processing time of each job. If this structure for the processing times is not followed, then it is likely that the functionalities related to the Gantt charts do not work properly. In this case, however, it is always possible to use the class `Schedule` to produce and _ad-hoc_ chart.
+which is certainly more visual although less simple. In any case, __it is very important that the attribute processing times are stored in the standard way__, i.e. `self.pt[i][j]` is a list containing, for each machine, the processing time of each job on this machine, or (in the case of a single machine) `self.pt[j]` is a list containing the processing time of each job. If this structure for the processing times is not followed, then it is likely that the functionalities related to the Gantt charts do not work properly. In this case, however, it is always possible to use the class `Schedule` to produce an _ad-hoc_ chart as described [here](Handling-schedules-and-Gantt-charts).
 
 
-* `ct(solution)` a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job __in the solution__ on each machine AND the order in which the jobs are specified in ct. Next, the code for the `ct()` method in the single machine case is included:
+## Implementing a method to compute the completion times
+
+It is known from an [earlier section](Measuring-a-solution#job-machine-level-measures) that `ct(solution)` is a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job __in the solution__ on each machine __and__ the order in which the jobs are specified in `ct`. To lliustrate this, the code for the `ct()` method in the single machine case is included:
 
 ```
     def ct(self,sequence):
@@ -168,7 +163,7 @@ Order of the jobs in the partial solution: [3, 1]
 As it can be seen, the `completion_time` list returned is composed of one element (one machine, a row), in turn composed of two elements (two jobs, the columns). It is not a one machine, four jobs matrix even if in the instance there are 4 jobs. Failing to return the completion times in this way might result in problems when calculating the indicators of partial measures.
 
 
-A sensible question at this point is, Why the order of the jobs has to be returned by the function? Is not this information already known? The answer is, in general, no, as there are encoding schemes (such as the codification used by `JobShop` or `OpenShop`) where the solution provided to `ct()` is not the sequence or order of the jobs. However, this is not the case if the solution encoding is simply the sequence of the jobs. However, since the methods related to Gantt charts are defined at the parent level (the `Model` class), then `ct()` has to be written always in the same way regardless the layout. 
+A sensible question at this point is, Why the order of the jobs has to be returned by the function? Is not this information already known? This discussion is been addressed in detail [here](Measuring-a-solution#job-machine-level-measures), and the answer is, in general, no, as there are encoding schemes (such as the codification used by `JobShop` or `OpenShop`) where the solution provided to `ct()` is not the sequence or order of the jobs. However, this is not the case if the solution encoding is simply the sequence of the jobs. However, since the methods related to Gantt charts are defined at the parent level (the `Model` class), then `ct()` has to be written always in the same way regardless the layout. 
 
 In the following we can see another example of the method `ct()` for the case of `UnrelatedMachines`:
 

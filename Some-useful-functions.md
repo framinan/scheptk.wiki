@@ -1,6 +1,12 @@
 # Introduction
 
-`scheptk.util` contains a number of functions that are useful to develop scheduling models. While some of these functions are intended to be used internally by `scheptk`, some of them can be useful to build algorithms. 
+`scheptk.util` contains a number of functions that are useful to develop scheduling models. While some of these functions are intended to be used internally by `scheptk`, some of them can be useful to build algorithms. The functions can be grouped in:
+
+- [Sorting functions](#sorting-functions), so lists are sorted according to values and the corresponding indices of the lists are obtained.
+- [Random sequences](#obtaining-a-random-sequence), i.e. how to generate a list containing a random sequence of a given length.
+- [Tag-related functions](#tags), including how to [write](#writing-tags) tags in a (existing or new) file, read [tags](#reading-a-tag-from-a-file) from a file, and [edit](#editing-tags) tags in an existing file.
+
+
 
 # Sorting functions
 
@@ -55,7 +61,9 @@ print(ordered_processing_times)
 produces the output `[69, 28, 12, 10, 5]`
 
 
-# Obtaining a random sequence
+# Obtaining random solutions
+
+## Random sequences
 
 Many solutions of scheduling problems take the form of a sequence of jobs, i.e. `solution=[2,1,4,3]`. The function `random_sequence(size)` produces a random sequence of lenth `size`, i.e. the following code
 
@@ -72,6 +80,24 @@ produces the following output (note the sequence is random, so it might be diffe
 ```
 
 For those interested in random numbers generation, note that `random_sequence()` does not initialise the seed in the pseudorandom stream.
+
+
+
+## Random extended sequences (`JobShop`)
+
+The solution encoding implemented for the `JobShop` model is that of [extended sequences](List-of-scheduling-environments#solution-encoding-4), therefore obtaining a random feasible solution requires that there are exactly `m` occurrences of each one of the `n` jobs. Such solution can be obtained using the `random_extended_sequence(jobs, machines)` function, which produces a random feasible solution for a `JobShop` with `machines` machines and `jobs` jobs, i.e. the following code:
+
+```
+from scheptk.scheptk import JobShop
+from scheptk.util import random_extended_sequence
+
+instance = JobShop('test_jobshop.txt')
+random_sol = random_extended_sequence(instance.jobs, instance.machines)
+print(random_sol)
+instance.print_schedule(random_sol)
+```
+
+produces a feasible random solution for the instance of the `JobShop` model. As with `random_sequence`, the way the pseudo-random numbers are generated relies on the standard `random` Python library, so users that might want to ensure _true pseudorandomness_ or to control the pseudorandom stream can built their own functions.
 
 # Tags
 

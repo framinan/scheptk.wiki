@@ -14,8 +14,11 @@ A typical schedule file is a text file containing the following tags:
 
 The tag `JOBS` indicates the number of jobs in the schedule, `MACHINES` the number of machines, and `SCHEDULE_DATA` contains the tasks for each job (in the order given by `JOB_ORDER`) in the form of a tuple `machine, starting_time, duration`.
 
+Different methods can be used to handle schedules. These are described in the next subsections
 
-# Opening a schedule 
+
+
+## Opening a schedule 
 
 A schedule stored in a file `sched.sch` can be open using the constructor of the class `Schedule`. If no argument is specified, an empty instance of the `Schedule` class is created. The following code opens and print the schedule contained in the file `openshop.sch`
 
@@ -27,7 +30,7 @@ sched.print()
 
 ```
 
-# Saving a schedule
+## Saving a schedule
 
 If the schedule has been generated autonomously, or is contained in an instance of the class `Schedule`, it can be saved using `save(filename)`.
 
@@ -71,7 +74,7 @@ gantt.save('openshop.sch')
 
 
 
-# Printing a schedule
+## Printing a schedule
 
 Use the method `print()` in the class schedule. A filename to store the image can be specified optionally:
 
@@ -211,12 +214,12 @@ class SingleMachineSetUp(Model):
         self.sj = read_tag(filename,'SJ')
         self.r = read_tag(filename,'R')
 
-    # compute completion times
+    # compute completion times (assumed anticipatory setup)
     def ct(self, solution):
         ct = [0 for j in range(len(solution))]
         ct[0] = max(self.r[solution[0]],self.sj[solution[0]][solution[0]]) + self.pt[solution[0]] 
         for j in range(1,len(solution)):
-            ct[j] = max(self.r[solution[j]],ct[j-1]) + self.sj[solution[j]][solution[j-1]] + self.pt[solution[j]] 
+            ct[j] = max(self.r[solution[j]],ct[j-1] + self.sj[solution[j]][solution[j-1]]) + self.pt[solution[j]] 
         return [ct], solution
 
     # print customised schedule

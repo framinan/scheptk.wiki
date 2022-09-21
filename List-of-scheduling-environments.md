@@ -153,9 +153,10 @@ solution = [5, 1, 4, 2, 3, 0]
 
 ```
 from scheptk.scheptk import UnrelatedMachines
-instancia = UnrelatedMachines('test_unrelated.txt')
+instance = UnrelatedMachines('test_unrelated.txt')
 sequence = [5, 1, 4, 2, 3, 0]
-print(sequence)
+instance.print_schedule(sequence)
+print(instance.Cj(sequence))
 ```
 
 
