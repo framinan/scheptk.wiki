@@ -155,7 +155,7 @@ In general, a `Schedule` shows a Gantt chart with the evolution of the state of 
 - The machine may be unavailable for processing a job (even if the job is available) as a set-up operation, maintenance process, breakdown, or another incidence makes the machine unavailable. This time period is denoted as `NAP`  (Non Availabiliy Period) :-)
 
 
-[[/images/Tasks_NA_sample.png]]
+[[/images/SingleMachineSetUp_NAP_sample.png]]
 
 In the figure we can see the three periods in a `SingleMachine` layout. From period 0 to 10 the machine is idle (in this case it is because the job has a release date of 10 units). From period 10 to 48 the machine is processing J2. From period 48 to 73 there is a setup of 25 time units in order to prepare the tool from J2 to J0, and from time 73 to 93, job 0 is processed.
 
