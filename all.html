@@ -1,0 +1,72 @@
+<p>Welcome to the <code>scheptk</code> Wiki. These pages are primarily
+intended as a documentation for users and developers of scheptk.</p>
+<p>Although, in general, the wiki is not intended to be read in a
+sequential manner, a possible reading order for users approching
+<code>scheptk</code> for the first time is the following:</p>
+<ol type="1">
+<li><p>[[Start using scheptk]]. In this section you may read <a
+href="Start-using-scheptk#installation">how to install</a>
+<code>schpetk</code>, <a href="Start-using-scheptk#overview">how to
+write the first program</a> using <code>scheptk</code> and <a
+href="Start-using-scheptk#obtaining-schedules">how solutions of a
+scheduling model are represented</a>.</p></li>
+<li><p>[[List of scheduling environments]]. In this section, the
+following scheduling models implementd in <code>scheptk</code> are
+described in detail. These models are</p>
+<ul>
+<li><a href="List-of-scheduling-environments#single-machine">Single
+Machine</a></li>
+<li><a href="List-of-scheduling-environments#parallel-machines">Parallel
+Machines</a></li>
+<li><a
+href="List-of-scheduling-environments#unrelated-machines">Unrelated
+Machines</a></li>
+<li><a href="List-of-scheduling-environments#flow-shop">Flow
+Shop</a></li>
+<li><a href="List-of-scheduling-environments#job-shop">Job Shop</a></li>
+<li><a href="List-of-scheduling-environments#open-shop">Open
+Shop</a></li>
+</ul>
+<p>For each model the following information is provided:</p>
+<ul>
+<li>A physical description</li>
+<li>The attributes of the class, i.e. the input data required to create
+and maintain an instance of the model.</li>
+<li>A sample instance file.</li>
+<li>The way a solution for this scheduling problem is encoded.</li>
+<li>A sample code.</li>
+</ul></li>
+<li><p>[[Measuring a solution]]. In this section you may learn about the
+methods implemented in <code>scheptk</code> to compute <a
+href="Measuring-a-solution#job-machine-level-measures">job-machine-level</a>
+(i.e. completion times) and <a
+href="Measuring-a-solution#job-level-measures">job-level measures</a>
+(such as e.g. completion times of the jobs, their lateness, etc), once a
+solution is provided for a scheduling model.</p></li>
+<li><p>[[List of scheduling criteria]]. In this section, the scheduling
+criteria handled by <code>scheptk</code> are listed.</p></li>
+<li><p>[[Some useful functions]]. In addition to scheduling models,
+<code>scheptk</code> includes a number of functions to facilitate the
+development of programs. These are grouped in the
+<code>scheptk.util</code> package and include <a
+href="Some-useful-functions#sorting-functions">functions to sort
+lists</a>, <a
+href="Some-useful-functions#obtaining-random-solutions">functions to
+produce random solutions</a>, and <a
+href="Some-useful-functions#tags">functions to write, read and edit file
+tags</a>.</p></li>
+<li><p>[[Creating customised models]]. This section (and the folllowing
+one) is intended for advanced users who might want to create their own
+models. This requires a bit of knowledge on <a
+href="Creating-customised-models#the-model-class">how the parent
+class</a> <code>Model</code> works, and how new models can be derived
+from this class by stating the <a
+href="Creating-customised-models#implementing-a-constructor-for-the-customised-model">input
+data</a> required in the constructor of the class, and implementing <a
+href="Creating-customised-models#implementing-a-method-to-compute-the-completion-times">how
+to compute <code>ct</code> for this customised model</a>.</p></li>
+<li><p>[[Handling schedules and Gantt charts]]. It is possible that
+customised models require specific representations to graphically depict
+the Gantt chart. This section is devoted to explain how customised Gantt
+charts can be created using <code>scheptk</code>.</p></li>
+</ol>

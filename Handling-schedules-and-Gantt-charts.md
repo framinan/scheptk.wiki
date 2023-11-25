@@ -22,7 +22,7 @@ Different methods can be used to handle schedules. These are described in the ne
 
 A schedule stored in a file `sched.sch` can be open using the constructor of the class `Schedule`. If no argument is specified, an empty instance of the `Schedule` class is created. The following code opens and print the schedule contained in the file `openshop.sch`
 
-```
+```python
 from scheptk.scheptk import Schedule
 
 sched = Schedule('openshop.sch')
@@ -34,7 +34,7 @@ sched.print()
 
 If the schedule has been generated autonomously, or is contained in an instance of the class `Schedule`, it can be saved using `save(filename)`.
 
-```
+```python
 from scheptk.scheptk import Schedule, Task
 
 gantt = Schedule()
@@ -50,7 +50,7 @@ gantt.save('resulting_schedule.sched')
 
 A schedule obtained from a given `instance` using a solution `sol`, it can be saved using the method `write_schedule(sol, filename)`. 
 
-```
+```python
 from scheptk.scheptk import OpenShop
 
 instance = OpenShop('test_openshop.txt')
@@ -62,7 +62,7 @@ instance.write_schedule(sol, 'openshop.sch')
 Alternatively, the method `create_schedule(solution)` can be used to get the corresponding schedule and then saving it using the `save()` method of the class `Schedule` as seen before.
 
 
-```
+```python
 from scheptk.scheptk import OpenShop
 
 instance = OpenShop('test_openshop.txt')
@@ -78,7 +78,7 @@ gantt.save('openshop.sch')
 
 Use the method `print()` in the class schedule. A filename to store the image can be specified optionally:
 
-```
+```python
 from scheptk.scheptk import Schedule, Task
 
 gantt = Schedule()
@@ -95,7 +95,7 @@ gantt.print()
 
 If the schedule is to be generated from a `solution` in a given layout, you can use the method `print_schedule(solution)` of the corresponding layout
 
-```
+```python
 from scheptk.scheptk import FlowShop
 instance = FlowShop("test_flowshop.txt")
 sequence = [0,1,4,3,2]
@@ -110,7 +110,7 @@ The following image is printed:
 
 Alternatively, use `create_schedule()` to first obtain the schedule and later print it with the `print()` method, i.e.
 
-```
+```python
 from scheptk.scheptk import FlowShop
 instance = FlowShop("test_flowshop.txt")
 sequence = [0,1,4,3,2]
@@ -125,7 +125,7 @@ gantt.print('flowshop_sample.png')
 A schedule can be created by adding tasks to an instance of the class `Schedule`. The tasks are added using the method `add_task()`, which takes as argument an instance of the class `Task`. The constructor of the class `Task` requires four arguments, i.e. `Task(job, machine, st, ct)` where `job` and `machine` indicates the job and the machine whereas `st` and `ct` indicate the starting and completion times of the task, respectively. The following code creates an empty schedule, then it populates it with several tasks and finally prints the resulting schedule:
 
 
-```
+```python
 from scheptk.scheptk import Schedule, Task
 
 gantt = Schedule()
@@ -174,7 +174,7 @@ creates a new NAP (named `new_nap`) where the machine `machine_index` is not ava
 
 
 
-```
+```python
 from scheptk.scheptk import Task, NAP, Schedule
 
 gantt = Schedule()
@@ -201,7 +201,7 @@ creates tasks and NAP and add them to the schedule in the figure
 
 Clearly, the idea of the Tasks and NAPs is not to be used in an isolated manner, but to integrate them into a (possibly customised) scheduling model. As it has been discussed in Section , to obtain a customised scheduling model, it is only required to create a child class of the class `Model` and to write the specific code for the constructor method (where the data required are defined) and for the `ct` method (where the completion times for each job in a given job order are computed). In addition, to include a customised Gantt chart, we would also need to overwrite the parent method `print_schedule`, as this method in the class `Model` does not consider NAPs. To illustrate the whole process, in this section we will present a single machine scheduling model with sequence-dependent setup and release times. This new model (named `SingleMachineSetUp`) not only will compute the usual scheduling criteria, but also will print a schedule that takes into account the sequence-dependent setups. The full code for this model is the following:
 
-```
+```python
 from scheptk.scheptk import Model, NAP
 from scheptk.util import *
 
@@ -263,7 +263,7 @@ The first line in the `ct` method simply creates a list with the completion time
 
 In principle, with this two methods would be sufficient to compute the usual criteria. If the following code is produced (using the instance data file `single_setup.txt` provided above) 
 
-```
+```python
 from scheptk.scheptk import Model, NAP
 instance = SingleMachineSetUp('single_setup.txt')
 solution = [2,0]

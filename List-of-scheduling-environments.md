@@ -16,9 +16,9 @@ The `SingleMachine` class serves to model a single machine scheduling problem, w
 
 [[/images/single_sample.png]]
 
-## Atrributes
+## Attributes
 
-Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+Some of the Attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
 
 * Mandatory:
 > * `jobs` - number of jobs
@@ -56,7 +56,7 @@ solution = [3,2,0,1]
 ## Sample code
 
 
-```
+```python
 from scheptk.scheptk import SingleMachine
 
 instance = SingleMachine('test_single.txt')
@@ -76,12 +76,13 @@ The `ParallelMachines` class serves to model a (identical) parallel machine sche
 [[/images/parallel_sample.png]]
 
 
-## Atrributes
+## Attributes
 
-Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+Some of the Attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
 
 * Mandatory:
 > * `jobs` - number of jobs
+> * `machines` - number of machines
 > * `pt` - processing times (a list containing the processing time of each job), which is the same in all machines
 * Optional:
 > * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
@@ -117,12 +118,13 @@ The `UnrelatedMachines` class serves to model parallel, but not identical machin
 
 [[/images/unrelated_sample.png]]
 
-## Atrributes
+## Attributes
 
-Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+Some of the Attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
 
 * Mandatory:
 > * `jobs` - number of jobs
+> * `machines` - number of machines
 > * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
 * Optional:
 > * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
@@ -151,7 +153,7 @@ solution = [5, 1, 4, 2, 3, 0]
 
 ## Sample code
 
-```
+```python
 from scheptk.scheptk import UnrelatedMachines
 instance = UnrelatedMachines('test_unrelated.txt')
 sequence = [5, 1, 4, 2, 3, 0]
@@ -167,12 +169,13 @@ The `FlowShop` class serves to model the permutation flowshop scheduling problem
 
 [[/images/flowshop_sample.png]]
 
-## Atrributes
+## Attributes
 
-Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+Some of the Attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
 
 * Mandatory:
 > * `jobs` - number of jobs
+> * `machines` - number of machines
 > * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
 * Optional:
 > * `w` - weights. The weight of each job. If not specified, they are assumed to be 1.0
@@ -204,7 +207,7 @@ solution = [0,1,4,3,2]
 
 
 
-```
+```python
 from scheptk.scheptk import FlowShop
 instance = FlowShop('test_flowshop.txt')
 sequence = [0,1,4,3,2]
@@ -221,12 +224,13 @@ The `JobShop` class serves to model the jobshop scheduling problem. Each job has
 
 [[/images/jobshop_sample.png]]
 
-## Atrributes
+## Attributes
 
-Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+Some of the Attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
 
 * Mandatory:
 > * `jobs` - number of jobs
+> * `machines` - number of machines
 > * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
 > * `rt` - routing matrix. It is a list of lists, i.e. a list containing the routing of each jobs across the machines, so `instance.rt[j]` indicates the routing of job `j`, i.e. a list of the machines to be visited by the job so `instance.rt[j][i]` indicates the machine to be visited by job `j` in the i-th order.
 
@@ -251,7 +255,16 @@ A typical instance is the following:
 
 ## Solution encoding
 
-There are several possibilites for encoding a solution in a Job Shop. Perhaps the easiest is to provide an _extended sequence_ where the jobs iteratively are assigned to the corresponding machine in their routing. `solution =[4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]` indicates that first job 4 is assigned to its first machine in its routing matrix, then job 4 is assigned to its second machine, then job 3 is assigned to its first machine, etc.
+There are several possibilities for encoding a solution in a Job Shop. Perhaps the easiest is to provide an _extended sequence_ where the jobs iteratively are assigned to the corresponding machine in their routing. `solution =[4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]` indicates that first job 4 is assigned to its first machine in its routing matrix, then job 4 is assigned to its second machine, then job 3 is assigned to its first machine, etc.
+
+From version 0.1.3 on, the method `get_sequence(solution)` returns the order in which the jobs are processed machine corresponding to the solution `solution`, i.e. the value of `job_order` in following code (where `test_jobshop.txt` is the instance above) is `[3, 1, 2, 0, 4]`.
+```python
+from scheptk.scheptk import JobShop
+instance = JobShop('test_jobshop.txt')
+solution = [3, 3, 3, 3, 1, 2, 2, 0, 2, 1, 0, 0, 0, 4, 4, 4, 4, 2, 1, 1]       
+job_order = instance.get_sequence(solution)
+```
+
 
 
 ## Sample code
@@ -259,9 +272,8 @@ There are several possibilites for encoding a solution in a Job Shop. Perhaps th
 
 
 
-```
+```python
 from scheptk.scheptk import JobShop
-
 
 instance = JobShop('test_jobshop.txt')
 sol = [4, 4, 3, 1, 1, 3, 1, 4, 1, 3, 2, 0, 4, 2, 2, 2, 0, 0, 0, 3]
@@ -278,12 +290,13 @@ The `OpenShop` class serves to model the open shop scheduling problem. Each job 
 
 [[/images/openshop_sample.png]]
 
-## Atrributes
+## Attributes
 
-Some of the attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
+Some of the Attributes are mandatory and produce an error if not found when loading the instance file. Others are optional, but they may produce errors in some cases if missing (e.g. if due dates are ommitted, then due-date related criteria cannot be computed).
 
 * Mandatory:
 > * `jobs` - number of jobs
+> * `machines` - number of machines
 > * `pt` - processing times of each job on each machine. It is a list of lists, i.e. a list containing the processing times of all jobs on the machine, so `instance.pt[i][j]` indicates the processing times of job `j` on machine `i`.
 
 * Optional:
@@ -316,12 +329,39 @@ Here it is used the so-called _operations sequence_ solution encoding. Here it i
 
 Therefore `sol=[7,5,4,0,1,6,3,2,8]` indicates that job 1 is first processed on machine 2, then job 2 is processed on machine 1, next job 1 is processed on machine 1, job 0 on machine 0 and so forth. 
 
+From version 0.1.3 on, several methods have been developed to ease handling the solutions:
+
+* `get_job(op)`: returns the job corresponding to the operation `op`, i.e. the value of `job` in following code (where `test_openshop.txt` is a 3-machine, 3-job instance) is 2.
+
+    ```python 
+    from scheptk.scheptk import OpenShop
+    instance = OpenShop('test_openshop.txt')
+    job = instance.get_job(5)
+    ```
+
+* `get_machine(op)`: returns the machine corresponding to the operation `op`, i.e. the value of `machine` in following code (where `test_openshop.txt` is a 3-machine, 3-job instance) is 1.
+
+    ```python 
+    from scheptk.scheptk import OpenShop
+    instance = OpenShop('test_openshop.txt')
+    job = instance.get_machine(5)
+    ```
+
+* `get_sequence(solution)`: returns the order in which the jobs are processed machine corresponding to the solution `solution`, i.e. the value of `job_order` in following code (where `test_openshop.txt` is a 3-machine, 3-job instance) is [1,2,0].
+
+    ```python 
+    from scheptk.scheptk import OpenShop
+    instance = OpenShop('test_openshop.txt')
+    solution = [7,5,4,0,1,6,3,2,8]       
+    job_order = instance.get_sequence(solution)
+    ```
+
 ## Sample code
 
 
 
 
-```
+```python
 from scheptk.scheptk import OpenShop
 
 instance = OpenShop('test_openshop.txt')

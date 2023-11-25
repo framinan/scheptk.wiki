@@ -3,6 +3,7 @@ Classic scheduling criteria seek to minimize the maximum value or the sum of val
 
 # Min-max type
 
+These criteria compute the maximum value of the corresponding job-level measure. In this regard, the methods implementing the criteria are redundant as they can be obtained by applying the `max()` function to the job-level measure, i.e. `Tmax(solution)` is equivalent to `max( Tj(solution) )`. These methods are:
 
 
  * `Cmax(solution)` - computes the makespan or maximum completion time of the solution given in `solution`.
@@ -18,6 +19,9 @@ Classic scheduling criteria seek to minimize the maximum value or the sum of val
  
 
 # Min-sum type
+
+These criteria compute the sum of the values of the corresponding job-level measure. In this regard, the methods implementing the criteria are redundant as they can be obtained by applying the `sum()` function to the job-level measure, i.e. `SumTj(solution)` is equivalent to `sum( Tj(solution) )`. These methods are:
+
 
  * `SumCj(solution)` - computes the sum of the completion times of the solution given in `solution`.
  * `SumEj(solution)` - computes the sum of the earliness of the solution given in `solution`.

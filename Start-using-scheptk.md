@@ -27,7 +27,7 @@ scheptk contains two main modules:
 
 A typical program runs like this:
 
-```
+```python
 from scheptk.scheptk import *
 from scheptk.util import *
 
@@ -54,7 +54,7 @@ Some of these data (such as the number of jobs and the processing times) are man
 
 Once the data have been loaded into an object, they are accessible as attributes of the class:
 
-```
+```python
 print('The number of jobs is {}'.format(instance.jobs))
 
 ```
@@ -64,7 +64,7 @@ The full list of attributes for each type of layout can be found [[here|List-of-
 
 A solution for the instance can be entered or computed using some algorithm. This solution can be evaluated regarding the most common scheduling criteria. The list of scheduling criteria supported can be found [[here|List-of-scheduling-criteria]]
 
-```
+```python
 from scheptk.scheptk import *
 
 instance = SingleMachine('test_single.txt')
@@ -78,7 +78,7 @@ The first line of the previous example loads the instance of the single machine 
 # Obtaining schedules
 
 The corresponding no-idle schedule of the solution of an instance can be obtained using `print_schedule(solution)`. Optionally, this schedule can be printed into a `.png` or `.jpg` file as `print_schedule(solution, file)`. The following code:
-```
+```python
 from scheptk.scheptk import OpenShop
 
 instance = OpenShop('test_openshop.txt')

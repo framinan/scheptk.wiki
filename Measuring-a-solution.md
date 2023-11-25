@@ -122,13 +122,15 @@ and the following figure
 
 As we have seen, information regarding the completion times is provided by the functions in `scheptk` using two alternatives, `ct` and `ctn`. Both approaches have pros and cons, and whereas it is clear that `ct` provides a more compact way to handle partial solutions and the information is clearer in scheduling models whose solution encoding consists of a sequence, the interpretation is more confusing than `ctn` for `JobShop`, `OpenShop` models, or models with sophisticated solution encodings. `scheptk` provides both, so it is up to the user to pick the one that fits better for him/her.
 
+From version 0.1.3 on, for the `JobShop` and `OpenShop` environments, is it possible to extract the order of the jobs from the solution encoding (extended sequence and operations sequence, respectively) using the method `get_sequence(solution)`. This makes easier using `ct` or the job-level measures described in the next section.
+
 # Job-level measures
 
 Job-level measures usually aggregate (or combine with additional data) job-machine level measures. Job-level measures can be computed using a number of methods described below, and  indeed these methods are internally called by the models to obtain [scheduling criteria](/List-of-scheduling-criteria.md).
 
 The most classical job-level measure are the completion times of the jobs in a solution. These can be obtained with the method `Cj(solution)` that returns a list of the completion times of each job in the solution _in the order of the jobs provided in the solution_. More specifically, the following code
 
-```
+```python
 from scheptk.scheptk import SingleMachine
 instance = SingleMachine('test_single.txt')
 completion_times = instance.Cj( [2,0] )
@@ -167,4 +169,10 @@ Similarly to the completion times, the following additional methods are availabl
 * `Tjn(solution)` - returns a list of with tardiness of __all__ jobs according to  `solution`. The order of the values is the natural order (as in `Cjn`).
 * `Uj(solution)` - returns a list indicating if a job in `solution` is tardy (1), or not (0). The order of the values is that of the jobs in `solution` (as in `Cj`).
 * `Ujn(solution)` - returns a list indicating if each job is tardy (1), or not (0), according to `solution`.  The order of the values is that of the jobs in `solution` (as in `Cj`).
+* `WjCj(solution)` - returns a list with the weighted completion time of each job in `solution`. The order of the values is that of the jobs in `solution` (as in `Cj`).
+* `WjEj(solution)` - returns a list with the weighted earliness of each job in `solution`. The order of the values is that of the jobs in `solution` (as in `Cj`).
+* `WjFj(solution)` - returns a list with the weighted flowtime of each job in `solution`. The order of the values is that of the jobs in `solution` (as in `Cj`).
+* `WjLj(solution)` - returns a list with the weighted lateness of each job in `solution`. The order of the values is that of the jobs in `solution` (as in `Cj`).
+* `WjTj(solution)` - returns a list of with the weighted tardiness of each job in `solution`. The order of the values is that of the jobs in `solution` (as in `Cj`).
+* `WjUj(solution)` - returns a list indicating if a job in `solution` is tardy (returns the weight of the job), or not (0). The order of the values is that of the jobs in `solution` (as in `Cj`).
 

@@ -6,7 +6,7 @@ In a nutshell, customised models are children of the `Model` class that carry ou
  
 Once these methods are described for the children class, all functions of `scheptk` should be available for the class. The following code summarises how a class `Assembly_2_machines` can be defined and used. 
 
-```
+```python
 from scheptk.scheptk import Model
 from scheptk.util import *
 
@@ -51,7 +51,7 @@ class Assembly_2_machines(Model):
 
 Once this code has been entered, all functions of a scheduling model in `scheptk` are available, i.e.:
 
-```
+```python
 instance = Assembly_2_machines('assembly_sample.txt')
 
 solution = [1,0,2]
@@ -87,7 +87,7 @@ As it has been mentioned above, `__init__(filename)` is the constructor where th
 
 would require the following  `__init__(filename)` method:
 
-```
+```python
    def __init__(self, filename):
 
         self.jobs = read_tag(filename,'JOBS')
@@ -110,7 +110,7 @@ Note that different tags could have been used for the model, for instance an inp
 and the corresponding `__init__(filename)` method would be
 
 
-```
+```python
    def __init__(self, filename):
 
         self.jobs = read_tag(filename,'JOBS')
@@ -125,18 +125,18 @@ which is certainly more visual although less simple. In any case, __it is very i
 
 It is known from an [earlier section](Measuring-a-solution#job-machine-level-measures) that `ct(solution)` is a method that takes a solution (in a user-defined solution encoding) and returns the completion time of each job __in the solution__ on each machine __and__ the order in which the jobs are specified in `ct`. To lliustrate this, the code for the `ct()` method in the single machine case is included:
 
-```
-    def ct(self,sequence):
-        completion_time = []
-        completion_time.append(self.r[sequence[0]] + self.pt[sequence[0]])
-        for i in range(1,len(sequence)):
-            completion_time.append(max(completion_time[i-1],self.r[sequence[i]]) + self.pt[sequence[i]])
-        return [completion_time], sequence
+```python
+def ct(self,sequence):
+    completion_time = []
+    completion_time.append(self.r[sequence[0]] + self.pt[sequence[0]])
+    for i in range(1,len(sequence)):
+        completion_time.append(max(completion_time[i-1],self.r[sequence[i]]) + self.pt[sequence[i]])
+    return [completion_time], sequence
 ```
 
 It is important to remark that `ct()` returns a matrix (a list of lists) with as many rows as the number of machines, and as many columns as the number of jobs in the solution (__not the total number of jobs__). This difference is important for instance when one wants to deal with partial sequences (which represent partial solutions in many problems) and not with full sequences. This can be illustrated by the following example in the `SingleMachine` layout using the same 4-jobs instance that has been used to illustrate `SingleMachine` in another section of the wiki:
 
-```
+```python
 instance = SingleMachine('test_single.txt')
 solution = [3,1]
 completion_times, order_ct = instance.ct(solution)
@@ -167,64 +167,64 @@ A sensible question at this point is, Why the order of the jobs has to be return
 
 In the following we can see another example of the method `ct()` for the case of `UnrelatedMachines`:
 
-```
+```python
 
-   # implementation of completion times for unrelated parallel machines (ECT rule)
-    # ties are broken with the lowest index
-   def ct(self, sequence):
+# implementation of completion times for unrelated parallel machines (ECT rule)
+# ties are broken with the lowest index
+def ct(self, sequence):
 
-        # initializing completion times in the machines to zero
-        ct_machines = [0 for i in range(self.machines)]
-        ct = [[0 for j in range(len(sequence))] for i in range(self.machines)]
+    # initializing completion times in the machines to zero
+    ct_machines = [0 for i in range(self.machines)]
+    ct = [[0 for j in range(len(sequence))] for i in range(self.machines)]
 
-        # assign all jobs
-        for j in range(len(sequence)):
-            # construct what completion times would be if the job is assigned to each machine
-            next_ct = [max(ct_machines[i],self.r[sequence[j]]) + self.pt[i][sequence[j]] for i in range(self.machines)]
-            # assign the job to the machine finishing first
-            index_machine = find_index_min(next_ct)
-            # increases the completion time of the corresponding machine (and sets the completion time of the job)
-            ct_machines[index_machine] = max(ct_machines[index_machine], self.r[sequence[j]]) + self.pt[index_machine][sequence[j]]
-            ct[index_machine][j] = ct_machines[index_machine]
-    
-        return ct, sequence
+    # assign all jobs
+    for j in range(len(sequence)):
+        # construct what completion times would be if the job is assigned to each machine
+        next_ct = [max(ct_machines[i],self.r[sequence[j]]) + self.pt[i][sequence[j]] for i in range(self.machines)]
+        # assign the job to the machine finishing first
+        index_machine = find_index_min(next_ct)
+        # increases the completion time of the corresponding machine (and sets the completion time of the job)
+        ct_machines[index_machine] = max(ct_machines[index_machine], self.r[sequence[j]]) + self.pt[index_machine][sequence[j]]
+        ct[index_machine][j] = ct_machines[index_machine]
+
+    return ct, sequence
 
 ```
 
 As it can be seen, the completion times returned include some zeros if the job is not processed in this machine. This is not a problem at all. Finally, please check the example of `ct()` for the `JobShop()` where it can be seen that the solution passed as argument is not the same thing that the list of the jobs:
 
-```
-     def ct(self, solution):
-         
-       # get the jobs involved in the solution in the order they are processed
-       jobs_involved = list(set(solution))
+```python
+    def ct(self, solution):
+        
+    # get the jobs involved in the solution in the order they are processed
+    jobs_involved = list(set(solution))
 
-       # completion times of jobs and machines
-       ct_jobs = [self.r[jobs_involved[j]] for j in range(len(jobs_involved))]
-       ct_machines = [0 for i in range(self.machines)]  
+    # completion times of jobs and machines
+    ct_jobs = [self.r[jobs_involved[j]] for j in range(len(jobs_involved))]
+    ct_machines = [0 for i in range(self.machines)]  
 
-       # completion time of each job on each machine
-       ct = [[0 for j in range(len(jobs_involved))] for i in range(self.machines)]
+    # completion time of each job on each machine
+    ct = [[0 for j in range(len(jobs_involved))] for i in range(self.machines)]
 
-       # number of operations completed by each job (initially zero)
-       n_ops_jobs = [0 for j in range(len(jobs_involved))]
+    # number of operations completed by each job (initially zero)
+    n_ops_jobs = [0 for j in range(len(jobs_involved))]
 
-       for job in solution:
+    for job in solution:
 
-           # determine the corresponding machine
-           machine = self.rt[job][n_ops_jobs[jobs_involved.index(job)]]
+        # determine the corresponding machine
+        machine = self.rt[job][n_ops_jobs[jobs_involved.index(job)]]
 
-           # compute completion time
-           curr_completion_time = max(ct_jobs[jobs_involved.index(job)], ct_machines[machine]) + self.pt[machine][job]
+        # compute completion time
+        curr_completion_time = max(ct_jobs[jobs_involved.index(job)], ct_machines[machine]) + self.pt[machine][job]
 
-           # update completion times
-           ct_jobs[jobs_involved.index(job)] = curr_completion_time
-           ct_machines[machine] = curr_completion_time
-           ct[machine][jobs_involved.index(job)] = curr_completion_time
+        # update completion times
+        ct_jobs[jobs_involved.index(job)] = curr_completion_time
+        ct_machines[machine] = curr_completion_time
+        ct[machine][jobs_involved.index(job)] = curr_completion_time
 
-           # update number of operations for the job
-           n_ops_jobs[jobs_involved.index(job)] += 1
+        # update number of operations for the job
+        n_ops_jobs[jobs_involved.index(job)] += 1
 
-       return ct, jobs_involved
+    return ct, jobs_involved
 
 ```
