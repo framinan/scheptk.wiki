@@ -67,7 +67,7 @@ produces the output `[69, 28, 12, 10, 5]`
 
 Many solutions of scheduling problems take the form of a sequence of jobs, i.e. `solution=[2,1,4,3]`. The function `random_sequence(size)` produces a random sequence of lenth `size`, i.e. the following code
 
-```
+```python
 from scheptk.util import random_sequence
 random_seq = random_sequence(8)
 print(random_seq)
@@ -87,7 +87,7 @@ For those interested in random numbers generation, note that `random_sequence()`
 
 The solution encoding implemented for the `JobShop` model is that of [extended sequences](List-of-scheduling-environments#solution-encoding-4), therefore obtaining a random feasible solution requires that there are exactly `m` occurrences of each one of the `n` jobs. Such solution can be obtained using the `random_extended_sequence(jobs, machines)` function, which produces a random feasible solution for a `JobShop` with `machines` machines and `jobs` jobs, i.e. the following code:
 
-```
+```python
 from scheptk.scheptk import JobShop
 from scheptk.util import random_extended_sequence
 
@@ -116,7 +116,7 @@ These functions are discussed in the next subsections.
 
 The function `write_tag(tag_name, tag_value, filename)` writes an additional line in `filename` containing the `tag_name` tag with the value in `tag_value`. Note that `tag_value` may be an scalar, a list, or a list of lists. The following code 
 
-```
+```python
 from scheptk.util import write_tag
 
 write_tag('JOBS',3,'data.txt')
@@ -137,7 +137,7 @@ produces the following output
 The function `read_tag(filename, tag_name)` opens the file `filename` and searchs for a tag named `tag_name` (an error is launched if the filename is not found). If the tag is found, it returns the value of the tag (whether it is a scalar, list, or list of lists). If the tag is not found, it returns -1. The following code
 
 
-```
+```python
 from scheptk.util import read_tag
 
 setups = read_tag('data.txt','SETUP_TIMES')

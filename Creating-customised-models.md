@@ -61,7 +61,7 @@ instance.print_schedule(solution)
 
 ```
 
-and the makespan, the sum of the completion times, or even the Gantt chart can be depicted. In the next sections, the details of this code are provided.
+and the makespan, the sum of the completion times, or even the Gantt chart can be depicted. In the next sections, the details of this code are provided. We start by analyzing [the `Model` class](#the-model-class), discuss its different methods required to create the customised model, and provide one example. Then, we discuss issues related to solution encoding using another example.
 
 
 # The `Model` class
@@ -228,3 +228,85 @@ As it can be seen, the completion times returned include some zeros if the job i
     return ct, jobs_involved
 
 ```
+
+## Solution encoding for customised models
+
+In the previous model, the encoding of the solution was relatively straightforward (a sequence of jobs), so we could concentrate on building the method `ct()`. In the next example, we discuss how to model an unrelated parallel machine scheduling problem where we may want to use a different encoding: rather than a sequence of jobs plus the ECT rule employed in `UnrelatedMachines`, we would like to use a sequence of jobs _per machine_, i.e., for a 3-machine, 6-job instance, `solution = [[0,2],[5,3,1],[4]]` would indicate that jobs 0,2 are processed in the first machine (in this order), jobs 5,3,1 are processed in the second machine (in this order), and job 4 is processed in the third machine. To do so, we build the class `UnrelatedMachineExtendedEncoding` and develop the corresponding `__init__()` and `ct()` methods. The complete code is as follows:
+
+```python
+from scheptk.scheptk import Model
+from scheptk.util import read_tag
+
+class UnrelatedExtendedEncoding(Model):
+
+    def __init__(self, file):
+        self.jobs = read_tag(file, 'JOBS')
+        self.machines = read_tag(file, 'MACHINES')
+        self.pt = read_tag(file, 'PT')
+        return
+    
+    def check_encoding(self, solution):
+        
+        if len(solution) != self.machines:
+            print('One sequence per machine must be given!')
+            sys.exit()
+
+        scheduled_jobs = []
+        for seq_machine in solution:
+            if len(seq_machine) == 0:
+                print('At least one machine does not have scheduled jobs!')
+                sys.exit()
+            else:
+                for job in seq_machine:
+                    if job in scheduled_jobs:
+                        print('At least one job is scheduled in more than one machine!')
+                        sys.exit()
+                    elif job < 0 or job > self.jobs-1:
+                        print(f'Number of jobs in JOBS does not match the jobs indices: there is job index {job} whereas JOBS={self.jobs}!')
+                        sys.exit()
+                    else:
+                        scheduled_jobs.append(job)
+        return True
+
+
+    
+    def ct(self, solution):
+
+        self.check_encoding(solution)
+
+        job_order = [job for seq_machine in solution for job in seq_machine]
+        completion_times = [[0 for j in range(len(job_order))] for i in range(self.machines)]
+
+        for i, machine_seq in enumerate(solution):
+            for j, job in enumerate(machine_seq):
+                if j == 0:
+                    completion_times[i][job_order.index(job)] = self.pt[i][job]
+                else:
+                    completion_times[i][job_order.index(job)] = completion_times[i][job_order.index(machine_seq[j-1])] + self.pt[i][job]
+
+        return completion_times, job_order
+ 
+```
+
+As it can be seen in `__init__()`, in this case, we have not considered due dates, release dates, o weights in order to keep the code simple. Therefore, only tags `JOBS`, `MACHINES` and `PT` are considered (in `PT`, as usual, there are as many rows as machines, and as many columns as jobs containing the processing times of each job on each machine).
+
+We have also coded an (optional) method `check_encoding()` to verify that the solution provided makes sense. Although this is not required, it is strongly recommended in order to avoid mistakes when testing the class. In our case, the function verifies that there is a list of jobs per machine, that the indices of the jobs are correct (no job with index less than zero or higher than the number of jobs minus one has been entered), that there is no empty machine (which, in general, does not make much sense), and that each job is assigned to only one machine. 
+
+Regarding the `ct()` method, after checking that the solution provided is correct, then establishes a job order by summing all jobs in the different sequences for the machines. Then, a completion time matrix is initialized to zero. Finally, in two nested loops, each job in each sequence of each machine is identified according to the job order previously obtained, and the completion times are updated accordingly (summing the completion time of the previous job processed in this machine if it is not the first job in the machine).
+
+The usage of the customised model is presented in the following example (it is assumed that the definition of the class `UnrelatedExtendedEncoding` has been done somewhere else):
+``` python
+instance = UnrelatedExtendedEncoding('test_unrelated.txt')
+solution = [[1,3,5],[0,4]]
+print(instance.Cmax(solution))
+instance.print_schedule(solution)
+```
+and, for this file `test_unrelated.txt`:
+```
+[JOBS=6]
+[MACHINES=2]
+[PT=5,13,5,2,8,6;9,12,10,4,3,10]
+```
+yields a makespan of 21 and the following schedule:
+
+[[/images/unrelated_extended_encoding.png]]
