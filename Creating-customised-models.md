@@ -61,7 +61,7 @@ instance.print_schedule(solution)
 
 ```
 
-and the makespan, the sum of the completion times, or even the Gantt chart can be depicted. In the next sections, the details of this code are provided. We start by analyzing [the `Model` class](#the-model-class), discuss its different methods required to create the customised model, and provide one example. Then, we discuss issues related to solution encoding using another example.
+and the makespan, the sum of the completion times, or even the Gantt chart can be depicted. In the next sections, the details of this code are provided. We start by analyzing [the `Model` class](#the-model-class), discuss its different methods required to create the customised model, and provide one example. Then, we discuss issues related to solution encoding using [another example](#solution-encoding-for-customised-models).
 
 
 # The `Model` class
