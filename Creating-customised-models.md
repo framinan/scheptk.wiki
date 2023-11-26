@@ -236,6 +236,7 @@ In the previous model, the encoding of the solution was relatively straightforwa
 ```python
 from scheptk.scheptk import Model
 from scheptk.util import read_tag
+import sys
 
 class UnrelatedExtendedEncoding(Model):
 
